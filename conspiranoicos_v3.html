@@ -1,0 +1,2415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>CONSPIRANOICOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-void: #070608;
+      --bg-obsidian: #110e13;
+      --bg-card: #18131b;
+      --border-dim: #2d2332;
+      --border-gold: #8c6d3f;
+      --accent-blood: #9e1b1b;
+      --accent-crimson: #d62828;
+      --accent-gold: #c9a25e;
+      --accent-silver: #9aa5b1;
+      --text-main: #e8e2d9;
+      --text-muted: #8a817c;
+      --parchment: #dfd3be;
+      --parchment-ink: #1e1712;
+      --shadow-deep: 0 12px 35px rgba(0, 0, 0, 0.85);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(158, 27, 27, 0.14) 0%, transparent 55%),
+        radial-gradient(circle at 50% 100%, rgba(201, 162, 94, 0.08) 0%, transparent 55%);
+      color: var(--text-main);
+      font-family: 'Cormorant Garamond', serif;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    /* Atmospheric grain & vignette */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.92);
+      z-index: 999;
+    }
+
+    h1, h2, h3, .font-title {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      padding: 12px 0 16px;
+      border-bottom: 1px solid var(--border-dim);
+      position: relative;
+    }
+
+    header h1 {
+      font-size: clamp(1.5rem, 5vw, 2.3rem);
+      color: var(--accent-gold);
+      text-shadow: 0 2px 14px rgba(201, 162, 94, 0.25);
+    }
+
+    .subtitle {
+      font-size: 0.85rem;
+      letter-spacing: 0.25em;
+      color: var(--accent-crimson);
+      text-transform: uppercase;
+      margin-top: 2px;
+      font-family: 'Cinzel', serif;
+    }
+
+    .conn-status {
+      position: absolute;
+      top: 14px;
+      right: 4px;
+      font-size: 0.7rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .conn-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #444;
+    }
+    .conn-dot.online { background: #2e8b57; box-shadow: 0 0 8px #2e8b57; }
+    .conn-dot.local { background: var(--accent-gold); box-shadow: 0 0 8px var(--accent-gold); }
+
+    /* Views */
+    .view {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      justify-content: center;
+      padding: 16px 0;
+      animation: fadeIn 0.45s ease;
+    }
+
+    .view.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Panels & Cards */
+    .panel {
+      background: linear-gradient(180deg, rgba(24, 19, 27, 0.96) 0%, rgba(14, 11, 16, 0.98) 100%);
+      border: 1px solid var(--border-dim);
+      border-top: 1px solid var(--border-gold);
+      border-radius: 4px;
+      padding: 20px;
+      box-shadow: var(--shadow-deep);
+      margin-bottom: 16px;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(140, 109, 63, 0.25);
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      font-size: 1rem;
+      color: var(--accent-gold);
+    }
+
+    /* Buttons */
+    .btn {
+      background: linear-gradient(180deg, #241c28 0%, #161119 100%);
+      color: var(--text-main);
+      border: 1px solid var(--border-gold);
+      padding: 12px 18px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 3px;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: linear-gradient(180deg, #322638 0%, #1f1723 100%);
+      box-shadow: 0 0 15px rgba(201, 162, 94, 0.25);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      border-color: #3a323d;
+    }
+
+    .btn-blood {
+      background: linear-gradient(180deg, #7a1212 0%, #4a0909 100%);
+      border-color: var(--accent-crimson);
+      color: #fff;
+    }
+
+    .btn-blood:hover:not(:disabled) {
+      background: linear-gradient(180deg, #9e1b1b 0%, #630c0c 100%);
+      box-shadow: 0 0 18px rgba(214, 40, 40, 0.4);
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #5a421f 0%, #34250f 100%);
+      border-color: var(--accent-gold);
+      color: #f7ebd2;
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      background: linear-gradient(180deg, #735528 0%, #463215 100%);
+      box-shadow: 0 0 18px rgba(201, 162, 94, 0.4);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.75rem;
+      width: auto;
+    }
+
+    /* Player Selection Grid */
+    .player-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+      gap: 10px;
+      max-height: 46dvh;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .player-slot {
+      background: rgba(12, 10, 14, 0.9);
+      border: 1px solid var(--border-dim);
+      padding: 12px 10px;
+      text-align: center;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+    }
+
+    .player-slot:hover {
+      border-color: var(--accent-gold);
+    }
+
+    .player-slot.selected {
+      border-color: var(--accent-crimson);
+      background: rgba(158, 27, 27, 0.18);
+      box-shadow: inset 0 0 12px rgba(214, 40, 40, 0.3);
+    }
+
+    .player-slot.admin-slot {
+      border-color: var(--accent-gold);
+      background: rgba(201, 162, 94, 0.08);
+    }
+
+    .player-slot.admin-slot.selected {
+      border-color: var(--accent-gold);
+      background: rgba(201, 162, 94, 0.24);
+      box-shadow: inset 0 0 14px rgba(201, 162, 94, 0.38);
+    }
+
+    .player-slot.taken {
+      opacity: 0.55;
+    }
+
+    .player-slot .slot-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .player-slot .slot-tag {
+      font-size: 0.68rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text-muted);
+      margin-top: 4px;
+      text-transform: uppercase;
+    }
+
+    /* Admin Roster Editor */
+    .roster-editor-toggle {
+      margin-top: 12px;
+      text-align: right;
+    }
+
+    .roster-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 38dvh;
+      overflow-y: auto;
+      margin-top: 10px;
+    }
+
+    .roster-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .input-dark {
+      background: #0b090d;
+      border: 1px solid var(--border-dim);
+      color: var(--text-main);
+      padding: 9px 12px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      border-radius: 3px;
+      width: 100%;
+    }
+
+    .input-dark:focus {
+      outline: none;
+      border-color: var(--accent-gold);
+    }
+
+    /* Waiting Room */
+    .waiting-sigil {
+      width: 96px;
+      height: 96px;
+      margin: 12px auto 20px;
+      border: 2px solid var(--border-gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      animation: pulseSigil 3s infinite ease-in-out;
+    }
+
+    .waiting-sigil::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid var(--accent-crimson);
+      transform: rotate(45deg);
+    }
+
+    .waiting-sigil::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid var(--accent-gold);
+    }
+
+    @keyframes pulseSigil {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 15px rgba(158, 27, 27, 0.2); }
+      50% { transform: scale(1.05); box-shadow: 0 0 30px rgba(201, 162, 94, 0.35); }
+    }
+
+    .stats-bar {
+      display: flex;
+      justify-content: space-around;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--border-dim);
+      padding: 10px;
+      border-radius: 3px;
+      margin: 14px 0;
+      text-align: center;
+    }
+
+    .stat-item span {
+      display: block;
+    }
+
+    .stat-val {
+      font-family: 'Cinzel', serif;
+      font-size: 1.3rem;
+      color: var(--accent-gold);
+      font-weight: 800;
+    }
+
+    .stat-lbl {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* ENVELOPE & LETTER ANIMATION */
+    .envelope-stage {
+      perspective: 1200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 62dvh;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: min(92vw, 380px);
+      height: 250px;
+      background: #1b1316;
+      border: 1px solid #4a3525;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.95);
+      cursor: pointer;
+      transition: transform 0.5s ease;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: calc(min(92vw, 380px) / 2) solid transparent;
+      border-right: calc(min(92vw, 380px) / 2) solid transparent;
+      border-top: 135px solid #291c20;
+      transform-origin: top;
+      transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 4;
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 105px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 54px;
+      height: 54px;
+      background: radial-gradient(circle at 35% 35%, #b81d1d, #5c0909);
+      border: 2px solid #3d0505;
+      border-radius: 50%;
+      z-index: 5;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      color: #e8b4b4;
+      font-size: 1.1rem;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #22171b 50%, #170f12 50%);
+      clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
+      z-index: 3;
+      border-top: 1px solid rgba(201, 162, 94, 0.2);
+    }
+
+    .envelope-wrapper.opened .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .envelope-wrapper.opened .wax-seal {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.5);
+      pointer-events: none;
+    }
+
+    .letter-sheet {
+      position: relative;
+      width: min(92vw, 420px);
+      background: var(--parchment);
+      background-image: radial-gradient(rgba(139, 105, 65, 0.18) 1px, transparent 0);
+      background-size: 18px 18px;
+      color: var(--parchment-ink);
+      padding: 24px 22px;
+      border: 2px solid #8c6d3f;
+      box-shadow: 0 15px 45px rgba(0, 0, 0, 0.9);
+      border-radius: 2px;
+      display: none;
+      animation: letterEmerge 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .letter-sheet.visible {
+      display: block;
+    }
+
+    @keyframes letterEmerge {
+      0% { opacity: 0; transform: translateY(45px) scale(0.92); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .letter-header {
+      text-align: center;
+      border-bottom: 2px solid rgba(30, 23, 18, 0.25);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .letter-faction {
+      font-size: 0.8rem;
+      letter-spacing: 0.22em;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .letter-role {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .faction-evil { color: #8b0000; }
+    .faction-good { color: #1f3a52; }
+
+    .letter-body {
+      font-size: 1.08rem;
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+
+    .letter-secret-box {
+      background: rgba(139, 0, 0, 0.09);
+      border-left: 3px solid #8b0000;
+      padding: 10px 12px;
+      margin: 12px 0;
+      font-size: 1rem;
+    }
+
+    .letter-counts {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      background: rgba(30, 23, 18, 0.08);
+      padding: 8px 10px;
+      text-align: center;
+      margin-bottom: 16px;
+      border: 1px dashed rgba(30, 23, 18, 0.3);
+    }
+
+    /* MAIN GAME DASHBOARD */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (orientation: landscape) and (min-width: 680px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr 1.15fr;
+        align-items: start;
+      }
+    }
+
+    .timer-box {
+      text-align: center;
+      background: #09070b;
+      border: 1px solid var(--border-gold);
+      padding: 14px 10px;
+      border-radius: 4px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .timer-display {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(2rem, 7vw, 2.85rem);
+      font-weight: 700;
+      color: var(--accent-gold);
+      letter-spacing: 0.06em;
+      text-shadow: 0 0 18px rgba(201, 162, 94, 0.3);
+    }
+
+    .phase-badge {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 4px 12px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      border-radius: 2px;
+      text-transform: uppercase;
+    }
+
+    .phase-calma { background: rgba(154, 165, 177, 0.15); color: var(--accent-silver); border: 1px solid rgba(154, 165, 177, 0.3); }
+    .phase-juicio { background: rgba(201, 162, 94, 0.2); color: var(--accent-gold); border: 1px solid var(--accent-gold); }
+    .phase-caceria { background: rgba(214, 40, 40, 0.25); color: #ff6b6b; border: 1px solid var(--accent-crimson); animation: pulseAlert 1.5s infinite; }
+
+    @keyframes pulseAlert {
+      0%, 100% { box-shadow: 0 0 6px rgba(214, 40, 40, 0.2); }
+      50% { box-shadow: 0 0 18px rgba(214, 40, 40, 0.6); }
+    }
+
+    .identity-card {
+      border-left: 4px solid var(--accent-gold);
+    }
+
+    .identity-card.role-evil {
+      border-left-color: var(--accent-crimson);
+    }
+
+    .identity-card.role-echo {
+      border-left-color: var(--accent-silver);
+      opacity: 0.9;
+    }
+
+    .id-name {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .id-role {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      font-weight: 800;
+      margin: 4px 0 10px;
+    }
+
+    .id-desc {
+      font-size: 1.02rem;
+      line-height: 1.4;
+      color: #cfc7bc;
+      margin-bottom: 14px;
+    }
+
+    /* Target Selection List inside Action Panel */
+    .target-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .target-btn {
+      background: #100d13;
+      border: 1px solid var(--border-dim);
+      color: var(--text-main);
+      padding: 10px 8px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      border-radius: 3px;
+      text-align: center;
+      transition: all 0.2s;
+    }
+
+    .target-btn.active {
+      border-color: var(--accent-crimson);
+      background: rgba(158, 27, 27, 0.28);
+      color: #fff;
+    }
+
+    /* Shake / Stab Motion Box */
+    .stab-zone {
+      background: rgba(158, 27, 27, 0.14);
+      border: 1px dashed var(--accent-crimson);
+      padding: 16px;
+      text-align: center;
+      border-radius: 4px;
+      margin-top: 12px;
+    }
+
+    .stab-progress {
+      height: 6px;
+      background: #1c1418;
+      border-radius: 3px;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+
+    .stab-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--accent-crimson);
+      transition: width 0.15s ease;
+    }
+
+    /* Event Log / Chronology */
+    .chronicle-box {
+      max-height: 190px;
+      overflow-y: auto;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-dim);
+      padding-top: 8px;
+      margin-top: 10px;
+    }
+
+    .chronicle-entry {
+      padding: 4px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .chronicle-time {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--accent-gold);
+      margin-right: 6px;
+    }
+
+    /* ADMIN CONTROL PANEL */
+    .admin-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 760px) {
+      .admin-grid {
+        grid-template-columns: 1fr 1.15fr;
+        align-items: start;
+      }
+    }
+
+    .admin-jump-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    .admin-table th {
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      color: var(--accent-gold);
+      text-align: left;
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .admin-table td {
+      padding: 7px 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      vertical-align: middle;
+    }
+
+    .badge-role-evil {
+      color: #ff6b6b;
+      font-weight: 700;
+    }
+
+    .badge-role-good {
+      color: #74c0fc;
+      font-weight: 700;
+    }
+
+    .admin-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    /* Modal / Victory Overlay */
+    .overlay-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 4, 6, 0.94);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .overlay-modal.active {
+      display: flex;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .modal-card {
+      max-width: 480px;
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--accent-gold);
+      padding: 28px 22px;
+      box-shadow: 0 0 60px rgba(0,0,0,0.95);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <div class="conn-status">
+        <span class="conn-dot" id="connDot"></span>
+        <span id="connText">CONECTANDO</span>
+      </div>
+      <h1>Conspiranoicos</h1>
+      <div class="subtitle">Conjura en la Sombra</div>
+    </header>
+
+    <!-- VIEW 1: NAME SELECTION & LOBBY -->
+    <section id="viewLobby" class="view active">
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Elige tu Identidad</span>
+          <span class="font-mono" style="font-size:0.75rem; color:var(--text-muted);" id="onlineCount">0 conectados</span>
+        </div>
+
+        <div class="player-grid" id="lobbyPlayerGrid"></div>
+
+        <div style="margin-top: 16px;">
+          <button class="btn btn-blood" id="btnConfirmIdentity" disabled>Juramentar Identidad</button>
+        </div>
+
+        <div class="roster-editor-toggle">
+          <button class="btn btn-sm" id="btnToggleEditor">Editar Lista de Jugadores</button>
+        </div>
+
+        <div id="rosterEditorPanel" class="hidden" style="margin-top:14px; border-top:1px solid var(--border-dim); padding-top:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span class="font-title" style="font-size:0.85rem; color:var(--accent-gold);">Listado de Participantes</span>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-sm" id="btnAddPlayer">+ Añadir</button>
+              <button class="btn btn-sm btn-blood" id="btnSaveRoster">Guardar</button>
+            </div>
+          </div>
+          <div class="roster-list" id="rosterEditList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: WAITING ROOM -->
+    <section id="viewWaiting" class="view">
+      <div class="panel" style="text-align:center;">
+        <div class="waiting-sigil"></div>
+        <h2 style="font-size:1.25rem; color:var(--accent-gold); margin-bottom:6px;" id="waitingPlayerName">---</h2>
+        <p id="waitingSubtitle" style="color:var(--text-muted); font-size:1.05rem;">Aguardando a que el administrador inicie el ritual.</p>
+
+        <div class="stats-bar">
+          <div class="stat-item">
+            <span class="stat-val" id="waitTotalPlayers">0</span>
+            <span class="stat-lbl">Jugadores</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-val" id="waitGoodCount">0</span>
+            <span class="stat-lbl">Resistencia</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-val" id="waitEvilCount">0</span>
+            <span class="stat-lbl">Conspiradores</span>
+          </div>
+        </div>
+
+        <div id="waitingAdminStatus" class="font-mono" style="font-size:0.78rem; color:var(--accent-gold); margin-bottom:10px;"></div>
+        <div id="waitingRosterPreview" style="font-size:0.95rem; color:var(--accent-silver); margin-bottom:16px;"></div>
+
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <button class="btn btn-blood hidden" id="btnStartGame">Lanzar Partida (Administrador)</button>
+          <button class="btn btn-sm hidden" id="btnKickAllWaiting" style="margin:0 auto; border-color:var(--accent-crimson); color:#ff8080;">Expulsar a Todos de la Sala</button>
+          <button class="btn btn-sm" id="btnLeaveSeat" style="margin:0 auto;">Cambiar Identidad</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: ENVELOPE & ROLE LETTER -->
+    <section id="viewEnvelope" class="view">
+      <div class="envelope-stage">
+        <div id="envelopeBox" class="envelope-wrapper">
+          <div class="envelope-flap"></div>
+          <div class="wax-seal">C</div>
+          <div class="envelope-pocket"></div>
+        </div>
+        <p id="envelopePrompt" style="margin-top:18px; color:var(--accent-gold); font-family:'Cinzel',serif; font-size:0.85rem; letter-spacing:0.15em;">
+          TOCA EL SELLO PARA ROMPER EL SOBRE
+        </p>
+
+        <div id="letterSheet" class="letter-sheet">
+          <div class="letter-header">
+            <div class="letter-faction" id="letterFaction">---</div>
+            <div class="letter-role" id="letterRole">---</div>
+          </div>
+          <div class="letter-body" id="letterDesc">---</div>
+          <div class="letter-secret-box hidden" id="letterAlliesBox"></div>
+          <div class="letter-counts" id="letterCounts">---</div>
+          <button class="btn btn-blood" id="btnAcceptRole">He Leído Mi Destino</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: MAIN GAMEPLAY DASHBOARD (PLAYERS) -->
+    <section id="viewGame" class="view">
+      <div class="dashboard-grid">
+        <!-- Left Column: Timer, Phase & Identity -->
+        <div>
+          <div class="timer-box" style="margin-bottom:14px;">
+            <div class="timer-display" id="gameTimer">75:00:00</div>
+            <div class="phase-badge phase-calma" id="phaseBadge">VIGILIA</div>
+            <div id="phaseSubtext" style="font-size:0.9rem; color:var(--text-muted); margin-top:6px;">
+              Observa. Desconfía. Sobrevive.
+            </div>
+          </div>
+
+          <div class="panel identity-card" id="identityPanel">
+            <div class="panel-header">
+              <span class="id-name" id="dashPlayerName">---</span>
+              <span class="font-mono" style="font-size:0.75rem;" id="dashStatusTag">VIVO</span>
+            </div>
+            <div class="id-role" id="dashRoleTitle">---</div>
+            <div class="id-desc" id="dashRoleDesc">---</div>
+            <div id="dashSecretAllies" class="hidden" style="font-size:0.92rem; color:#e08e8e; border-top:1px solid var(--border-dim); padding-top:8px; margin-bottom:10px;"></div>
+            <button class="btn btn-blood" id="btnExecuteAbility" disabled>Sin Habilidad Activa</button>
+          </div>
+        </div>
+
+        <!-- Right Column: Dynamic Phase Action & Chronicle -->
+        <div>
+          <div class="panel" id="actionPanel">
+            <div class="panel-header">
+              <span class="panel-title" id="actionPanelTitle">Estado de la Sala</span>
+              <span class="font-mono" style="font-size:0.75rem; color:var(--accent-gold);" id="aliveCounter">0 Vivos</span>
+            </div>
+            <div id="actionPanelBody"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">Crónica de Sucesos</span>
+            </div>
+            <div class="chronicle-box" id="chronicleList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: ADMINISTRATOR MASTER CONTROL PANEL -->
+    <section id="viewAdmin" class="view">
+      <div class="admin-grid">
+        <!-- Left Column: Master Clock, Phase Jump & Session Controls -->
+        <div>
+          <div class="timer-box" style="margin-bottom:14px;">
+            <div class="font-mono" style="font-size:0.72rem; color:var(--accent-gold); letter-spacing:0.15em;">CONSOLA DE ADMINISTRADOR</div>
+            <div class="timer-display" id="adminTimer">75:00:00</div>
+            <div class="phase-badge phase-calma" id="adminPhaseBadge">VIGILIA</div>
+            <div id="adminPhaseSubtext" style="font-size:0.9rem; color:var(--text-muted); margin-top:6px;">---</div>
+            <div id="adminElapsedInfo" class="font-mono" style="font-size:0.74rem; color:var(--accent-silver); margin-top:4px;">Transcurrido: 00:00</div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">Control de Tiempo y Fases</span>
+            </div>
+            <p style="font-size:0.92rem; color:var(--text-muted); margin-bottom:8px;">
+              Salta instantáneamente a cualquier minuto o fase de la partida:
+            </p>
+            <div style="display:flex; gap:8px; margin-bottom:10px;">
+              <input type="number" id="adminCustomMinute" class="input-dark font-mono" min="0" max="75" step="0.5" placeholder="Minuto (0 - 75)">
+              <button class="btn btn-sm btn-gold" id="btnJumpCustomMin">Ir a Minuto</button>
+            </div>
+            <div class="admin-jump-grid" id="adminQuickJumps"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">Opciones de Partida</span>
+            </div>
+            <div class="admin-actions-row">
+              <button class="btn btn-sm btn-gold" id="btnAdminForceResolve">Forzar Cierre Fase Actual</button>
+              <button class="btn btn-sm btn-blood" id="btnAdminResetMatch">Reiniciar Partida (A Sala Espera)</button>
+              <button class="btn btn-sm btn-blood" id="btnAdminKickAll">Sacar a Todo el Mundo</button>
+              <button class="btn btn-sm" id="btnAdminLeaveRole">Salir de Rol Admin</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Complete Player Roster, Roles, Votes & Full Log -->
+        <div>
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">Jugadores, Roles y Votos en Vivo</span>
+              <span class="font-mono" style="font-size:0.75rem; color:var(--accent-gold);" id="adminAliveSummary">0 / 0 Vivos</span>
+            </div>
+            <div id="adminHuntMonitor" class="hidden" style="padding:10px; border:1px solid var(--accent-crimson); background:rgba(158,27,27,0.16); margin-bottom:10px; font-size:0.92rem;"></div>
+            <div style="overflow-x:auto;">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Jugador</th>
+                    <th>Rol</th>
+                    <th>Estado</th>
+                    <th>Voto / Acción</th>
+                    <th>Control</th>
+                  </tr>
+                </thead>
+                <tbody id="adminPlayersTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">Registro Completo (Log)</span>
+            </div>
+            <div class="chronicle-box" style="max-height:240px;" id="adminChronicleList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- VICTORY / ELIMINATION OVERLAY -->
+  <div class="overlay-modal" id="endModal">
+    <div class="modal-card">
+      <div class="subtitle" id="endSubtitle" style="margin-bottom:8px;">FIN DE LA CONJURA</div>
+      <h2 id="endTitle" style="font-size:1.7rem; color:var(--accent-gold); margin-bottom:12px;">---</h2>
+      <p id="endDescription" style="font-size:1.1rem; line-height:1.45; margin-bottom:18px; color:var(--text-main);">---</p>
+      <div id="endRolesReveal" style="text-align:left; font-size:0.95rem; background:#0d0a0f; padding:12px; border:1px solid var(--border-dim); max-height:200px; overflow-y:auto; margin-bottom:18px;"></div>
+      <div id="endModalAdminActions" class="hidden" style="display:flex; flex-direction:column; gap:8px;">
+        <button class="btn btn-blood" id="btnCloseEndModal">Reiniciar Partida (Volver a Sala)</button>
+        <button class="btn btn-sm" id="btnEndKickAll" style="margin:0 auto; border-color:var(--accent-crimson); color:#ff8080;">Sacar a Todo el Mundo</button>
+      </div>
+      <p id="endModalWaitText" class="hidden" style="font-size:0.9rem; color:var(--text-muted);">Esperando a que el Administrador reinicie la sala...</p>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      onSnapshot,
+      runTransaction as runFsTransaction
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBEWiOO9QosYsmbEhK2CMFDPriZTgHNxB4",
+      authDomain: "roles-ocultos.firebaseapp.com",
+      projectId: "roles-ocultos",
+      storageBucket: "roles-ocultos.firebasestorage.app",
+      messagingSenderId: "791564396725",
+      appId: "1:791564396725:web:d9521fafe1b1d5c36fb6fc"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const firestoreDb = getFirestore(app);
+    const fsRoomRef = doc(firestoreDb, "conspiranoicos", "sala_principal");
+
+    const ADMIN_SLOT = "Administrador";
+
+    // Default test roster editable by administrator
+    const DEFAULT_ROSTER = [
+      "Valeria", "Mateo", "Lucia", "Julian",
+      "Elena", "Marcos", "Sofia", "Hugo",
+      "Clara", "Daniel", "Ines", "Adrian"
+    ];
+
+    const TOTAL_GAME_MS = 75 * 60 * 1000; // 75:00:00 (MM:SS:CC)
+    const JUDGMENT_MINUTES = [10, 20, 30, 40, 50, 60, 70];
+    const HUNT_MINUTES = [13, 23, 33, 43, 53, 63];
+
+    // Local Session State
+    let localSessionId = sessionStorage.getItem("consp_session_id");
+    if (!localSessionId) {
+      localSessionId = "sess_" + Math.random().toString(36).substring(2, 11);
+      sessionStorage.setItem("consp_session_id", localSessionId);
+    }
+
+    let selectedSlotName = sessionStorage.getItem("consp_player_name") || null;
+    let roleLetterRead = sessionStorage.getItem("consp_letter_read") === "true";
+    let gameState = createDefaultState();
+    let useLocalFallback = false;
+    let selectedTarget = null;
+    let shakeScore = 0;
+    let lastAccel = { x: null, y: null, z: null };
+    let shakeListenerActive = false;
+    let phaseTickLock = "";
+
+    function createDefaultState() {
+      return {
+        status: "lobby",
+        roster: [...DEFAULT_ROSTER],
+        adminSessionId: null,
+        seats: {},
+        players: {},
+        startTime: null,
+        phaseData: { type: "vigilia", roundKey: "" },
+        logs: [
+          { time: "00:00", text: "Sala ritual preparada. Esperando conjurados y Administrador." }
+        ],
+        winner: null
+      };
+    }
+
+    function isLocalAdmin() {
+      return selectedSlotName === ADMIN_SLOT && gameState && gameState.adminSessionId === localSessionId;
+    }
+
+    // Unified Storage Helpers (Firestore primary + LocalStorage fallback)
+    async function writeRoomState(patch) {
+      if (useLocalFallback) {
+        gameState = { ...gameState, ...patch };
+        localStorage.setItem("consp_local_room", JSON.stringify(gameState));
+        renderApp();
+        return;
+      }
+      try {
+        await setDoc(fsRoomRef, patch, { merge: true });
+      } catch (e) {
+        enableLocalFallback();
+        gameState = { ...gameState, ...patch };
+        localStorage.setItem("consp_local_room", JSON.stringify(gameState));
+        renderApp();
+      }
+    }
+
+    async function transactRoomState(updaterFn) {
+      if (useLocalFallback) {
+        const cloned = JSON.parse(JSON.stringify(gameState));
+        const next = updaterFn(cloned);
+        if (next) {
+          gameState = next;
+          localStorage.setItem("consp_local_room", JSON.stringify(gameState));
+          renderApp();
+        }
+        return;
+      }
+      try {
+        await runFsTransaction(firestoreDb, async (transaction) => {
+          const snap = await transaction.get(fsRoomRef);
+          if (!snap.exists()) return;
+          const current = snap.data();
+          const next = updaterFn(current);
+          if (next) {
+            transaction.set(fsRoomRef, next);
+          }
+        });
+      } catch (e) {
+        // Ignore transient contention
+      }
+    }
+
+    function enableLocalFallback() {
+      if (useLocalFallback) return;
+      useLocalFallback = true;
+      const saved = localStorage.getItem("consp_local_room");
+      if (saved) {
+        try { gameState = JSON.parse(saved); } catch (_) {}
+      }
+      document.getElementById("connDot").classList.remove("online");
+      document.getElementById("connDot").classList.add("local");
+      document.getElementById("connText").textContent = "MODO LOCAL";
+      window.addEventListener("storage", (ev) => {
+        if (ev.key === "consp_local_room" && ev.newValue) {
+          gameState = JSON.parse(ev.newValue);
+          renderApp();
+        }
+      });
+      renderApp();
+    }
+
+    // DOM Elements
+    const views = {
+      lobby: document.getElementById("viewLobby"),
+      waiting: document.getElementById("viewWaiting"),
+      envelope: document.getElementById("viewEnvelope"),
+      game: document.getElementById("viewGame"),
+      admin: document.getElementById("viewAdmin")
+    };
+
+    function showView(name) {
+      Object.entries(views).forEach(([key, el]) => {
+        el.classList.toggle("active", key === name);
+      });
+    }
+
+    function getRoleDistribution(totalPlayers) {
+      let accomplices = 0;
+      if (totalPlayers <= 6) accomplices = 0;
+      else if (totalPlayers <= 9) accomplices = 1;
+      else if (totalPlayers <= 13) accomplices = 2;
+      else if (totalPlayers <= 17) accomplices = 3;
+      else accomplices = 4;
+
+      const cabecilla = totalPlayers >= 2 ? 1 : 0;
+      const evil = cabecilla + accomplices;
+      const good = Math.max(0, totalPlayers - evil);
+      return { good, evil, cabecilla, accomplices };
+    }
+
+    function formatTimer(remainingMs) {
+      const clamped = Math.max(0, remainingMs);
+      const totalSeconds = Math.floor(clamped / 1000);
+      const minutes = Math.floor(totalSeconds / 60);
+      const seconds = totalSeconds % 60;
+      const centiseconds = Math.floor((clamped % 1000) / 10);
+      return (
+        String(minutes).padStart(2, "0") + ":" +
+        String(seconds).padStart(2, "0") + ":" +
+        String(centiseconds).padStart(2, "0")
+      );
+    }
+
+    function formatElapsedBadge(elapsedMs) {
+      const clamped = Math.max(0, elapsedMs);
+      const totalSec = Math.floor(clamped / 1000);
+      const m = Math.floor(totalSec / 60);
+      const s = totalSec % 60;
+      return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    }
+
+    // Initialize Firestore room if empty and attach realtime listener
+    async function ensureRoomInitialized() {
+      buildAdminQuickJumps();
+      renderApp();
+      try {
+        const snap = await getDoc(fsRoomRef);
+        if (!snap.exists()) {
+          await setDoc(fsRoomRef, createDefaultState());
+        }
+        document.getElementById("connDot").classList.add("online");
+        document.getElementById("connText").textContent = "FIRESTORE ACTIVO";
+
+        onSnapshot(fsRoomRef, (docSnap) => {
+          if (!docSnap.exists()) return;
+          const data = docSnap.data();
+          gameState = {
+            ...createDefaultState(),
+            ...data
+          };
+          if (!Array.isArray(gameState.roster) || gameState.roster.length === 0) {
+            gameState.roster = [...DEFAULT_ROSTER];
+          }
+          if (!gameState.seats) gameState.seats = {};
+          if (!gameState.players) gameState.players = {};
+          if (!gameState.logs) gameState.logs = [];
+          renderApp();
+        }, () => {
+          enableLocalFallback();
+        });
+      } catch (err) {
+        enableLocalFallback();
+      }
+    }
+
+    function renderApp() {
+      if (!gameState) gameState = createDefaultState();
+
+      const amAdmin = isLocalAdmin();
+      const mySeatActive = !amAdmin && selectedSlotName && gameState.seats[selectedSlotName] === localSessionId;
+
+      // Clear local session if kicked by admin
+      if (selectedSlotName === ADMIN_SLOT && !amAdmin && gameState.adminSessionId !== localSessionId) {
+        if (sessionStorage.getItem("consp_player_name") === ADMIN_SLOT && gameState.adminSessionId === null) {
+          selectedSlotName = null;
+          sessionStorage.removeItem("consp_player_name");
+        }
+      } else if (selectedSlotName && selectedSlotName !== ADMIN_SLOT && !gameState.seats[selectedSlotName] && gameState.status === "lobby") {
+        if (sessionStorage.getItem("consp_player_name") === selectedSlotName) {
+          selectedSlotName = null;
+          sessionStorage.removeItem("consp_player_name");
+        }
+      }
+
+      if (gameState.status === "lobby") {
+        roleLetterRead = false;
+        sessionStorage.setItem("consp_letter_read", "false");
+        document.getElementById("envelopeBox").classList.remove("opened");
+        document.getElementById("envelopeBox").classList.remove("hidden");
+        document.getElementById("envelopePrompt").classList.remove("hidden");
+        document.getElementById("letterSheet").classList.remove("visible");
+        document.getElementById("endModal").classList.remove("active");
+
+        if (amAdmin || mySeatActive) {
+          showView("waiting");
+          renderWaitingRoom();
+        } else {
+          showView("lobby");
+          renderLobby();
+        }
+      } else if (gameState.status === "playing" || gameState.status === "ended") {
+        if (amAdmin) {
+          showView("admin");
+          renderAdminDashboard();
+          if (gameState.status === "ended" && gameState.winner) {
+            renderEndModal();
+          } else {
+            document.getElementById("endModal").classList.remove("active");
+          }
+          return;
+        }
+
+        if (!selectedSlotName || !gameState.players[selectedSlotName]) {
+          showView("lobby");
+          renderLobby();
+          return;
+        }
+
+        if (!roleLetterRead && gameState.status === "playing") {
+          showView("envelope");
+          renderEnvelopeLetter();
+        } else {
+          showView("game");
+          renderDashboard();
+        }
+
+        if (gameState.status === "ended" && gameState.winner) {
+          renderEndModal();
+        } else {
+          document.getElementById("endModal").classList.remove("active");
+        }
+      }
+    }
+
+    // LOBBY RENDER (Includes selectable Administrator role + Player names)
+    function renderLobby() {
+      const grid = document.getElementById("lobbyPlayerGrid");
+      const seats = (gameState && gameState.seats) || {};
+      const roster = (gameState && Array.isArray(gameState.roster)) ? gameState.roster : DEFAULT_ROSTER;
+      const connectedCount = Object.keys(seats).length + (gameState.adminSessionId ? 1 : 0);
+      document.getElementById("onlineCount").textContent = `${connectedCount} conectados`;
+
+      grid.innerHTML = "";
+
+      // 1. Administrator Role Slot
+      const adminOccupiedBy = gameState.adminSessionId;
+      const isAdminMine = adminOccupiedBy === localSessionId;
+      const isAdminTaken = adminOccupiedBy && !isAdminMine;
+
+      const adminDiv = document.createElement("div");
+      adminDiv.className = "player-slot admin-slot" +
+        (selectedSlotName === ADMIN_SLOT ? " selected" : "") +
+        (isAdminTaken ? " taken" : "");
+      adminDiv.innerHTML = `
+        <div class="slot-name" style="color:var(--accent-gold);">★ Administrador</div>
+        <div class="slot-tag" style="color:var(--accent-gold);">${isAdminMine ? "TU ROL" : isAdminTaken ? "OCUPADO" : "CONTROL DE SALA"}</div>
+      `;
+      adminDiv.onclick = () => {
+        selectedSlotName = ADMIN_SLOT;
+        document.getElementById("btnConfirmIdentity").disabled = false;
+        renderLobby();
+      };
+      grid.appendChild(adminDiv);
+
+      // 2. Player Slots
+      roster.forEach((name) => {
+        const occupiedBy = seats[name];
+        const isMine = occupiedBy === localSessionId;
+        const isTaken = occupiedBy && !isMine;
+
+        const div = document.createElement("div");
+        div.className = "player-slot" + (selectedSlotName === name ? " selected" : "") + (isTaken ? " taken" : "");
+        div.innerHTML = `
+          <div class="slot-name">${name}</div>
+          <div class="slot-tag">${isMine ? "TU NOMBRE" : isTaken ? "OCUPADO" : "JUGADOR"}</div>
+        `;
+        div.onclick = () => {
+          selectedSlotName = name;
+          document.getElementById("btnConfirmIdentity").disabled = false;
+          renderLobby();
+        };
+        grid.appendChild(div);
+      });
+
+      document.getElementById("btnConfirmIdentity").disabled = !selectedSlotName;
+    }
+
+    document.getElementById("btnConfirmIdentity").onclick = async () => {
+      if (!selectedSlotName) return;
+      sessionStorage.setItem("consp_player_name", selectedSlotName);
+      if (selectedSlotName === ADMIN_SLOT) {
+        await writeRoomState({ adminSessionId: localSessionId });
+      } else {
+        const updatedSeats = { ...(gameState.seats || {}), [selectedSlotName]: localSessionId };
+        await writeRoomState({ seats: updatedSeats });
+      }
+    };
+
+    // ROSTER EDITOR
+    document.getElementById("btnToggleEditor").onclick = () => {
+      const panel = document.getElementById("rosterEditorPanel");
+      panel.classList.toggle("hidden");
+      if (!panel.classList.contains("hidden")) {
+        renderRosterEditor();
+      }
+    };
+
+    function renderRosterEditor() {
+      if (!gameState) gameState = createDefaultState();
+      if (!Array.isArray(gameState.roster)) gameState.roster = [...DEFAULT_ROSTER];
+      const list = document.getElementById("rosterEditList");
+      list.innerHTML = "";
+      gameState.roster.forEach((name, idx) => {
+        const row = document.createElement("div");
+        row.className = "roster-row";
+        row.innerHTML = `
+          <input type="text" class="input-dark roster-input" data-idx="${idx}" value="${name}" maxlength="22">
+          <button class="btn btn-sm btn-blood" data-del="${idx}">X</button>
+        `;
+        row.querySelector("button").onclick = () => {
+          const updated = [...gameState.roster];
+          updated.splice(idx, 1);
+          gameState.roster = updated;
+          renderRosterEditor();
+        };
+        list.appendChild(row);
+      });
+    }
+
+    document.getElementById("btnAddPlayer").onclick = () => {
+      if (!gameState) gameState = createDefaultState();
+      if (!Array.isArray(gameState.roster)) gameState.roster = [...DEFAULT_ROSTER];
+      gameState.roster.push("Jugador " + (gameState.roster.length + 1));
+      renderRosterEditor();
+    };
+
+    document.getElementById("btnSaveRoster").onclick = async () => {
+      const inputs = document.querySelectorAll(".roster-input");
+      const cleanRoster = [];
+      inputs.forEach((inp) => {
+        const val = inp.value.trim();
+        if (val && val !== ADMIN_SLOT && !cleanRoster.includes(val)) cleanRoster.push(val);
+      });
+      if (cleanRoster.length < 2) return;
+      await writeRoomState({
+        roster: cleanRoster,
+        seats: {}
+      });
+      document.getElementById("rosterEditorPanel").classList.add("hidden");
+    };
+
+    // WAITING ROOM
+    function renderWaitingRoom() {
+      const amAdmin = isLocalAdmin();
+      document.getElementById("waitingPlayerName").textContent = amAdmin ? "★ ADMINISTRADOR DE SALA" : selectedSlotName;
+      document.getElementById("waitingSubtitle").textContent = amAdmin
+        ? "Controlas el inicio del ritual. Cuando los conjurados estén listos, lanza la partida."
+        : "Aguardando a que el Administrador inicie el ritual.";
+
+      const presentNames = Object.keys(gameState.seats || {});
+      const total = presentNames.length;
+      const dist = getRoleDistribution(total);
+
+      document.getElementById("waitTotalPlayers").textContent = total;
+      document.getElementById("waitGoodCount").textContent = dist.good;
+      document.getElementById("waitEvilCount").textContent = dist.evil;
+      document.getElementById("waitingAdminStatus").textContent = gameState.adminSessionId
+        ? "ESTADO ADMINISTRADOR: CONECTADO EN SALA"
+        : "ESTADO ADMINISTRADOR: PENDIENTE DE SELECCIÓN";
+      document.getElementById("waitingRosterPreview").textContent =
+        total > 0 ? "Conjurados en sala: " + presentNames.join(", ") : "Aún no hay jugadores unidos.";
+
+      const startBtn = document.getElementById("btnStartGame");
+      const kickBtn = document.getElementById("btnKickAllWaiting");
+      if (amAdmin) {
+        startBtn.classList.remove("hidden");
+        kickBtn.classList.remove("hidden");
+        startBtn.disabled = total < 3;
+        startBtn.textContent = total < 3
+          ? `Lanzar Partida (Mín. 3 jugadores - ${total}/3)`
+          : `Lanzar Partida con ${total} Jugadores`;
+      } else {
+        startBtn.classList.add("hidden");
+        kickBtn.classList.add("hidden");
+      }
+    }
+
+    document.getElementById("btnLeaveSeat").onclick = async () => {
+      if (isLocalAdmin()) {
+        selectedSlotName = null;
+        sessionStorage.removeItem("consp_player_name");
+        await writeRoomState({ adminSessionId: null });
+      } else if (selectedSlotName) {
+        const seats = { ...(gameState.seats || {}) };
+        delete seats[selectedSlotName];
+        selectedSlotName = null;
+        sessionStorage.removeItem("consp_player_name");
+        await writeRoomState({ seats });
+      }
+    };
+
+    // START GAME (ONLY ADMINISTRATOR)
+    document.getElementById("btnStartGame").onclick = async () => {
+      if (!isLocalAdmin()) return;
+      const presentNames = Object.keys(gameState.seats || {});
+      if (presentNames.length < 3) return;
+
+      const shuffled = [...presentNames].sort(() => Math.random() - 0.5);
+      const dist = getRoleDistribution(shuffled.length);
+
+      const playersObj = {};
+      shuffled.forEach((name, idx) => {
+        let role = "Resistencia";
+        let faction = "good";
+        if (idx === 0) {
+          role = "Cabecilla";
+          faction = "evil";
+        } else if (idx <= dist.accomplices) {
+          role = "Complíce";
+          faction = "evil";
+        }
+        playersObj[name] = {
+          name,
+          role,
+          faction,
+          alive: true,
+          echoVoteUsed: false
+        };
+      });
+
+      phaseTickLock = "";
+      await writeRoomState({
+        status: "playing",
+        players: playersObj,
+        startTime: Date.now(),
+        phaseData: {
+          type: "vigilia",
+          roundKey: "start",
+          activeStateKey: "vigilia_V_0",
+          votes: {},
+          huntTarget: null,
+          huntConfirmations: {},
+          huntResult: null,
+          lastJudgmentResult: null
+        },
+        logs: [
+          { time: "00:00", text: `El Administrador lanza la partida con ${shuffled.length} jugadores (${dist.good} Resistencia, ${dist.evil} Conspiradores).` }
+        ],
+        winner: null
+      });
+    };
+
+    // ENVELOPE & LETTER
+    document.getElementById("envelopeBox").onclick = () => {
+      const env = document.getElementById("envelopeBox");
+      if (env.classList.contains("opened")) return;
+      env.classList.add("opened");
+      document.getElementById("envelopePrompt").classList.add("hidden");
+      setTimeout(() => {
+        document.getElementById("letterSheet").classList.add("visible");
+      }, 550);
+    };
+
+    function renderEnvelopeLetter() {
+      const me = gameState.players[selectedSlotName];
+      if (!me) return;
+
+      const allPlayers = Object.values(gameState.players);
+      const goodCount = allPlayers.filter(p => p.faction === "good").length;
+      const evilCount = allPlayers.filter(p => p.faction === "evil").length;
+
+      const factionEl = document.getElementById("letterFaction");
+      const roleEl = document.getElementById("letterRole");
+      const descEl = document.getElementById("letterDesc");
+      const alliesBox = document.getElementById("letterAlliesBox");
+
+      if (me.faction === "good") {
+        factionEl.textContent = "Bando: La Resistencia";
+        factionEl.className = "letter-faction faction-good";
+        roleEl.textContent = "Miembro de la Resistencia";
+        roleEl.className = "letter-role faction-good";
+        descEl.textContent = "Tu objetivo es descubrir y eliminar al Cabecilla en los Juicios antes de que transcurran los 75 minutos. No posees habilidades especiales; tu unica arma es la deduccion y tu voto.";
+        alliesBox.classList.add("hidden");
+      } else {
+        factionEl.textContent = "Bando: Los Conspiradores";
+        factionEl.className = "letter-faction faction-evil";
+        alliesBox.classList.remove("hidden");
+
+        const cabecilla = allPlayers.find(p => p.role === "Cabecilla");
+        const complices = allPlayers.filter(p => p.role === "Complíce");
+
+        if (me.role === "Cabecilla") {
+          roleEl.textContent = "El Cabecilla";
+          roleEl.className = "letter-role faction-evil";
+          descEl.textContent = "Diriges la conjura en secreto. Durante el primer minuto de cada Caceria debes elegir una victima y ejecutar el gesto de apuñalamiento agitando tu movil. Si sobrevives 75 minutos o igualais en numero a la Resistencia, venceis.";
+          alliesBox.innerHTML = complices.length > 0
+            ? `<strong>Tus Complices:</strong> ${complices.map(c => c.name).join(", ")}`
+            : "<strong>Sin Complices:</strong> Actuas en solitario en esta partida.";
+        } else {
+          roleEl.textContent = "Complíce";
+          roleEl.className = "letter-role faction-evil";
+          descEl.textContent = "Protege la identidad del Cabecilla a toda costa. Durante el segundo minuto de cada Caceria recibiras el objetivo marcado por tu Cabecilla y deberas confirmar el asesinato agitando tu movil.";
+          alliesBox.innerHTML = `<strong>Tu Cabecilla:</strong> ${cabecilla ? cabecilla.name : "---"}` +
+            (complices.length > 1 ? `<br><strong>Otros Complices:</strong> ${complices.filter(c => c.name !== me.name).map(c => c.name).join(", ")}` : "");
+        }
+      }
+
+      document.getElementById("letterCounts").textContent =
+        `DISTRIBUCION EN SALA: ${goodCount} RESISTENCIA  |  ${evilCount} CONSPIRADORES`;
+    }
+
+    document.getElementById("btnAcceptRole").onclick = () => {
+      roleLetterRead = true;
+      sessionStorage.setItem("consp_letter_read", "true");
+      showView("game");
+      renderDashboard();
+    };
+
+    // GAME LOOP & PHASE ENGINE
+    setInterval(() => {
+      if (!gameState || gameState.status !== "playing" || !gameState.startTime) return;
+
+      const now = Date.now();
+      const elapsedMs = Math.max(0, now - gameState.startTime);
+      const remainingMs = TOTAL_GAME_MS - elapsedMs;
+      const formattedTime = formatTimer(remainingMs);
+
+      document.getElementById("gameTimer").textContent = formattedTime;
+      document.getElementById("adminTimer").textContent = formattedTime;
+      document.getElementById("adminElapsedInfo").textContent =
+        `Transcurrido: ${formatElapsedBadge(elapsedMs)} (Minuto ${Math.floor(elapsedMs / 60000)})`;
+
+      const currentPhase = computePhaseFromElapsed(elapsedMs);
+      updatePhaseVisuals(currentPhase);
+      syncPhaseTransitions(currentPhase, elapsedMs, remainingMs);
+    }, 80);
+
+    function computePhaseFromElapsed(elapsedMs) {
+      const elapsedSec = Math.floor(elapsedMs / 1000);
+      const currentMin = Math.floor(elapsedSec / 60);
+      const secInMin = elapsedSec % 60;
+
+      // Check Judgment Windows: 2 min voting + 1 min results
+      for (const jMin of JUDGMENT_MINUTES) {
+        if (currentMin === jMin || currentMin === jMin + 1) {
+          const secsLeft = (jMin + 2) * 60 - elapsedSec;
+          return {
+            type: "juicio_votacion",
+            roundKey: `J_${jMin}`,
+            label: "JUICIO - VOTACION",
+            subtext: `Vota en secreto al sospechoso. Tiempo restante: ${secsLeft}s`
+          };
+        }
+        if (currentMin === jMin + 2) {
+          const secsLeft = (jMin + 3) * 60 - elapsedSec;
+          return {
+            type: "juicio_resultado",
+            roundKey: `J_${jMin}`,
+            label: "JUICIO - VEREDICTO",
+            subtext: `Revelando veredicto del consejo. Siguiente fase en ${secsLeft}s`
+          };
+        }
+      }
+
+      // Check Hunt Windows: 1 min Cabecilla + 1 min Complices
+      for (const hMin of HUNT_MINUTES) {
+        if (currentMin === hMin) {
+          const secsLeft = 60 - secInMin;
+          return {
+            type: "caceria_cabecilla",
+            roundKey: `H_${hMin}`,
+            label: "CACERIA - DESIGNACION",
+            subtext: `El Cabecilla acecha en la oscuridad. (${secsLeft}s)`
+          };
+        }
+        if (currentMin === hMin + 1) {
+          const secsLeft = 60 - secInMin;
+          return {
+            type: "caceria_complices",
+            roundKey: `H_${hMin}`,
+            label: "CACERIA - EJECUCION",
+            subtext: `Confirmacion de los complices en curso. (${secsLeft}s)`
+          };
+        }
+      }
+
+      return {
+        type: "vigilia",
+        roundKey: `V_${currentMin}`,
+        label: "VIGILIA",
+        subtext: "Debate libre. Proximo evento programado en curso."
+      };
+    }
+
+    function updatePhaseVisuals(phase) {
+      const badge = document.getElementById("phaseBadge");
+      const sub = document.getElementById("phaseSubtext");
+      const adminBadge = document.getElementById("adminPhaseBadge");
+      const adminSub = document.getElementById("adminPhaseSubtext");
+
+      badge.textContent = phase.label;
+      sub.textContent = phase.subtext;
+      adminBadge.textContent = phase.label;
+      adminSub.textContent = phase.subtext;
+
+      let badgeClass = "phase-badge ";
+      if (phase.type.startsWith("juicio")) badgeClass += "phase-juicio";
+      else if (phase.type.startsWith("caceria")) badgeClass += "phase-caceria";
+      else badgeClass += "phase-calma";
+
+      badge.className = badgeClass;
+      adminBadge.className = badgeClass;
+    }
+
+    async function syncPhaseTransitions(phase, elapsedMs, remainingMs) {
+      if (remainingMs <= 0 && gameState.status === "playing") {
+        await declareVictory("evil", "Los 75 minutos han expirado. El Cabecilla ha sobrevivido y los Conspiradores toman el control.");
+        return;
+      }
+
+      const pd = gameState.phaseData || {};
+      const stateKey = `${phase.type}_${phase.roundKey}`;
+
+      if (pd.activeStateKey !== stateKey && phaseTickLock !== stateKey) {
+        phaseTickLock = stateKey;
+
+        await transactRoomState((current) => {
+          if (!current || current.status !== "playing") return null;
+          if (!current.phaseData) current.phaseData = {};
+          if (current.phaseData.activeStateKey === stateKey) return null;
+
+          const prevType = current.phaseData.type;
+          const prevRound = current.phaseData.roundKey;
+
+          // Resolve previous Judgment when moving into juicio_resultado
+          if (phase.type === "juicio_resultado" && prevType === "juicio_votacion") {
+            resolveJudgmentTransaction(current, elapsedMs);
+          }
+
+          // Resolve previous Hunt when leaving caceria_complices
+          if (prevType === "caceria_complices" && phase.type !== "caceria_complices") {
+            resolveHuntTransaction(current, elapsedMs);
+          }
+
+          // Reset round buffers when a new round starts
+          if (phase.type === "juicio_votacion" && prevRound !== phase.roundKey) {
+            current.phaseData.votes = {};
+            current.phaseData.lastJudgmentResult = null;
+            addLogEntry(current, elapsedMs, "Comienza un Juicio. Todos los jugadores pueden votar.");
+          }
+
+          if (phase.type === "caceria_cabecilla" && prevRound !== phase.roundKey) {
+            current.phaseData.huntTarget = null;
+            current.phaseData.huntConfirmations = {};
+            current.phaseData.huntResult = null;
+            addLogEntry(current, elapsedMs, "Comienza una Caceria. Las sombras se mueven.");
+          }
+
+          current.phaseData.type = phase.type;
+          current.phaseData.roundKey = phase.roundKey;
+          current.phaseData.activeStateKey = stateKey;
+
+          checkWinConditionsInTransaction(current, elapsedMs);
+          return current;
+        });
+      }
+    }
+
+    function addLogEntry(stateObj, elapsedMs, text) {
+      if (!stateObj.logs) stateObj.logs = [];
+      stateObj.logs.unshift({
+        time: formatElapsedBadge(elapsedMs),
+        text
+      });
+      if (stateObj.logs.length > 50) stateObj.logs.length = 50;
+    }
+
+    function resolveJudgmentTransaction(current, elapsedMs) {
+      const votes = current.phaseData.votes || {};
+      const tally = {};
+      Object.values(votes).forEach((target) => {
+        if (target && target !== "ABSTENCION") {
+          tally[target] = (tally[target] || 0) + 1;
+        }
+      });
+
+      const entries = Object.entries(tally);
+      if (entries.length === 0) {
+        current.phaseData.lastJudgmentResult = "Nadie recibio votos. No hay expulsados en este Juicio.";
+        addLogEntry(current, elapsedMs, "Juicio sin votos: nadie fue eliminado.");
+        return;
+      }
+
+      let maxVotes = 0;
+      entries.forEach(([, count]) => { if (count > maxVotes) maxVotes = count; });
+      const topCandidates = entries.filter(([, count]) => count === maxVotes).map(([name]) => name);
+      const eliminated = topCandidates[Math.floor(Math.random() * topCandidates.length)];
+
+      if (current.players[eliminated]) {
+        current.players[eliminated].alive = false;
+      }
+
+      const tieNote = topCandidates.length > 1 ? " (desempate aleatorio)" : "";
+      const msg = `${eliminated} ha sido eliminado por el Juicio${tieNote} con ${maxVotes} voto(s). Ahora es un Eco de los Caidos.`;
+      current.phaseData.lastJudgmentResult = msg;
+      addLogEntry(current, elapsedMs, msg);
+    }
+
+    function resolveHuntTransaction(current, elapsedMs) {
+      const target = current.phaseData.huntTarget;
+      const confs = current.phaseData.huntConfirmations || {};
+      const aliveEvil = Object.values(current.players).filter(p => p.faction === "evil" && p.alive);
+
+      const allConfirmed = target && aliveEvil.length > 0 && aliveEvil.every(evil => confs[evil.name] === true);
+
+      if (allConfirmed && current.players[target] && current.players[target].alive) {
+        current.players[target].alive = false;
+        current.phaseData.huntResult = {
+          success: true,
+          target,
+          message: `Caceria exitosa: ${target} ha sido asesinado en la oscuridad.`
+        };
+        addLogEntry(current, elapsedMs, `Al amanecer se descubre el cuerpo de ${target}. Ahora es un Eco de los Caidos.`);
+      } else {
+        current.phaseData.huntResult = {
+          success: false,
+          target: target || null,
+          message: "Caceria fallida: no se completaron las confirmaciones a tiempo. No hubo victimas."
+        };
+        addLogEntry(current, elapsedMs, "La Caceria termino sin victimas.");
+      }
+    }
+
+    function checkWinConditionsInTransaction(current, elapsedMs) {
+      if (current.status === "ended") return;
+      const players = Object.values(current.players);
+      const cabecilla = players.find(p => p.role === "Cabecilla");
+
+      if (!cabecilla || !cabecilla.alive) {
+        current.status = "ended";
+        current.winner = {
+          faction: "good",
+          title: "Victoria de la Resistencia",
+          description: `El Cabecilla (${cabecilla ? cabecilla.name : ""}) ha sido eliminado. La conjura ha sido desmantelada.`
+        };
+        addLogEntry(current, elapsedMs, "Victoria de la Resistencia: el Cabecilla ha caido.");
+        return;
+      }
+
+      const aliveEvil = players.filter(p => p.faction === "evil" && p.alive).length;
+      const aliveGood = players.filter(p => p.faction === "good" && p.alive).length;
+
+      if (aliveEvil >= aliveGood) {
+        current.status = "ended";
+        current.winner = {
+          faction: "evil",
+          title: "Victoria de los Conspiradores",
+          description: "Los Conspiradores igualan o superan en numero a la Resistencia y toman el control total del Juicio."
+        };
+        addLogEntry(current, elapsedMs, "Victoria de los Conspiradores por supremacia numerica.");
+      }
+    }
+
+    async function declareVictory(faction, description) {
+      await writeRoomState({
+        status: "ended",
+        winner: {
+          faction,
+          title: faction === "good" ? "Victoria de la Resistencia" : "Victoria de los Conspiradores",
+          description
+        }
+      });
+    }
+
+    // PLAYER DASHBOARD RENDER
+    function renderDashboard() {
+      const me = gameState.players[selectedSlotName];
+      if (!me) return;
+
+      const allPlayers = Object.values(gameState.players);
+      const alivePlayers = allPlayers.filter(p => p.alive);
+
+      document.getElementById("aliveCounter").textContent = `${alivePlayers.length} / ${allPlayers.length} Vivos`;
+      document.getElementById("dashPlayerName").textContent = me.name;
+
+      const statusTag = document.getElementById("dashStatusTag");
+      const idPanel = document.getElementById("identityPanel");
+      const roleTitle = document.getElementById("dashRoleTitle");
+      const roleDesc = document.getElementById("dashRoleDesc");
+      const alliesEl = document.getElementById("dashSecretAllies");
+      const abilityBtn = document.getElementById("btnExecuteAbility");
+
+      idPanel.className = "panel identity-card";
+
+      if (!me.alive) {
+        statusTag.textContent = "ECO DE LOS CAIDOS";
+        statusTag.style.color = "var(--accent-silver)";
+        idPanel.classList.add("role-echo");
+        roleTitle.textContent = "Eco de los Caidos";
+        roleTitle.style.color = "var(--accent-silver)";
+        roleDesc.textContent = me.echoVoteUsed
+          ? "Has sido eliminado y ya has consumido tu unico voto espectral."
+          : "Has sido eliminado. Pierdes tu rol y habilidades, pero conservas un unico voto final para usarlo en un Juicio decisivo.";
+        alliesEl.classList.add("hidden");
+        abilityBtn.textContent = me.echoVoteUsed ? "Voto Espectral Consumido" : "Voto Final Disponible en Juicio";
+        abilityBtn.disabled = true;
+      } else if (me.faction === "good") {
+        statusTag.textContent = "VIVO";
+        statusTag.style.color = "#52b788";
+        roleTitle.textContent = "Resistencia (Bueno)";
+        roleTitle.style.color = "#74c0fc";
+        roleDesc.textContent = "Sin habilidad especial. Identifica al Cabecilla y vota su expulsion durante los Juicios.";
+        alliesEl.classList.add("hidden");
+        abilityBtn.textContent = "Sin Habilidad Especial";
+        abilityBtn.disabled = true;
+      } else {
+        statusTag.textContent = "VIVO";
+        statusTag.style.color = "#ff6b6b";
+        idPanel.classList.add("role-evil");
+        roleTitle.textContent = `${me.role} (Conspirador)`;
+        roleTitle.style.color = "var(--accent-crimson)";
+
+        const cabecilla = allPlayers.find(p => p.role === "Cabecilla");
+        const complices = allPlayers.filter(p => p.role === "Complíce");
+
+        alliesEl.classList.remove("hidden");
+        if (me.role === "Cabecilla") {
+          roleDesc.textContent = "Habilidad: Durante el primer minuto de cada Caceria, selecciona una victima y ejecuta el gesto de apuñalamiento agitando el movil.";
+          alliesEl.textContent = complices.length
+            ? `Complices: ${complices.map(c => c.name).join(", ")}`
+            : "Sin complices en esta partida.";
+        } else {
+          roleDesc.textContent = "Habilidad: Durante el segundo minuto de cada Caceria, confirma el asesinato del objetivo marcado agitando el movil.";
+          alliesEl.textContent = `Cabecilla: ${cabecilla ? cabecilla.name : "---"}`;
+        }
+
+        const pd = gameState.phaseData || {};
+        const canHuntNow =
+          (me.role === "Cabecilla" && pd.type === "caceria_cabecilla") ||
+          (me.role === "Complíce" && pd.type === "caceria_complices");
+
+        abilityBtn.textContent = canHuntNow ? "Ejecutar Caceria Activa" : "Habilidad Disponible en Caceria";
+        abilityBtn.disabled = !canHuntNow;
+        abilityBtn.onclick = () => {
+          document.getElementById("actionPanel").scrollIntoView({ behavior: "smooth" });
+        };
+      }
+
+      renderActionPanel(me, allPlayers, alivePlayers);
+      renderChronicle();
+    }
+
+    function renderActionPanel(me, allPlayers, alivePlayers) {
+      const pd = gameState.phaseData || {};
+      const titleEl = document.getElementById("actionPanelTitle");
+      const bodyEl = document.getElementById("actionPanelBody");
+
+      // Show hunt outcome notification to Conspiradores
+      let evilHuntBanner = "";
+      if (me.faction === "evil" && pd.huntResult && pd.huntResult.message) {
+        const color = pd.huntResult.success ? "#52b788" : "#ff6b6b";
+        evilHuntBanner = `<div style="padding:10px; border:1px solid ${color}; background:rgba(0,0,0,0.5); color:${color}; margin-bottom:12px; font-size:0.95rem;">${pd.huntResult.message}</div>`;
+      }
+
+      // 1. JUDGMENT VOTING
+      if (pd.type === "juicio_votacion") {
+        titleEl.textContent = "Consejo de Juicio";
+        const votes = pd.votes || {};
+        const myCurrentVote = votes[me.name];
+        const canVote = me.alive || (!me.alive && !me.echoVoteUsed);
+
+        if (!canVote) {
+          bodyEl.innerHTML = `${evilHuntBanner}<p style="color:var(--text-muted);">Ya has utilizado tu unico voto como Eco de los Caidos. Aguarda el veredicto.</p>`;
+          return;
+        }
+
+        if (myCurrentVote) {
+          bodyEl.innerHTML = `${evilHuntBanner}<p style="color:var(--accent-gold);">Has emitido tu voto secreto contra <strong>${myCurrentVote}</strong>. Esperando al resto del consejo.</p>`;
+          return;
+        }
+
+        const candidates = alivePlayers.filter(p => p.name !== me.name);
+        let html = `${evilHuntBanner}<p style="margin-bottom:8px;">${!me.alive ? "<strong>Voto Unico de Eco de los Caidos:</strong> Elige con sabiduria, sera tu ultima intervencion." : "Selecciona al sospechoso que deseas expulsar:"}</p>`;
+        html += `<div class="target-list">`;
+        candidates.forEach(p => {
+          html += `<button class="target-btn ${selectedTarget === p.name ? "active" : ""}" data-vote-target="${p.name}">${p.name}</button>`;
+        });
+        html += `</div><button class="btn btn-blood" id="btnCastVote" ${!selectedTarget ? "disabled" : ""}>Confirmar Voto Secreto</button>`;
+        bodyEl.innerHTML = html;
+
+        bodyEl.querySelectorAll("[data-vote-target]").forEach(btn => {
+          btn.onclick = () => {
+            selectedTarget = btn.getAttribute("data-vote-target");
+            renderDashboard();
+          };
+        });
+
+        const castBtn = document.getElementById("btnCastVote");
+        if (castBtn) {
+          castBtn.onclick = async () => {
+            if (!selectedTarget) return;
+            const targetToVote = selectedTarget;
+            selectedTarget = null;
+            await transactRoomState((current) => {
+              if (!current || !current.phaseData) return null;
+              if (!current.phaseData.votes) current.phaseData.votes = {};
+              current.phaseData.votes[me.name] = targetToVote;
+              if (current.players[me.name] && !current.players[me.name].alive) {
+                current.players[me.name].echoVoteUsed = true;
+              }
+              return current;
+            });
+          };
+        }
+        return;
+      }
+
+      // 2. JUDGMENT RESULT
+      if (pd.type === "juicio_resultado") {
+        titleEl.textContent = "Veredicto del Juicio";
+        bodyEl.innerHTML = `${evilHuntBanner}<p style="font-size:1.1rem; color:var(--accent-gold);">${pd.lastJudgmentResult || "Contando votos..."}</p>`;
+        return;
+      }
+
+      // 3. HUNT - CABECILLA MINUTE
+      if (pd.type === "caceria_cabecilla") {
+        titleEl.textContent = "Caceria en Curso";
+        if (me.alive && me.role === "Cabecilla") {
+          const confirmed = pd.huntConfirmations && pd.huntConfirmations[me.name];
+          if (confirmed) {
+            bodyEl.innerHTML = `<p style="color:#52b788;">Objetivo <strong>${pd.huntTarget}</strong> marcado y apuñalado. Esperando la confirmacion de tus complices en el siguiente minuto.</p>`;
+            stopShakeDetector();
+            return;
+          }
+
+          const targets = alivePlayers.filter(p => p.faction === "good");
+          let html = `<p style="margin-bottom:8px;">Selecciona tu objetivo y agita el movil simulando una puñalada:</p><div class="target-list">`;
+          targets.forEach(t => {
+            html += `<button class="target-btn ${selectedTarget === t.name ? "active" : ""}" data-hunt-target="${t.name}">${t.name}</button>`;
+          });
+          html += `</div>`;
+
+          if (selectedTarget) {
+            html += `
+              <div class="stab-zone">
+                <div class="font-title" style="font-size:0.85rem; color:#ff6b6b;">GESTO DE APUÑALAMIENTO REQUERIDO</div>
+                <p style="font-size:0.92rem; margin:6px 0;">Agita bruscamente el telefono para ejecutar a <strong>${selectedTarget}</strong></p>
+                <div class="stab-progress"><div class="stab-bar" id="stabBar" style="width:${Math.min(100, shakeScore)}%"></div></div>
+                <button class="btn btn-sm btn-blood" id="btnManualStab">Confirmar Movimiento</button>
+              </div>
+            `;
+          }
+          bodyEl.innerHTML = html;
+
+          bodyEl.querySelectorAll("[data-hunt-target]").forEach(btn => {
+            btn.onclick = () => {
+              selectedTarget = btn.getAttribute("data-hunt-target");
+              shakeScore = 0;
+              startShakeDetector(() => confirmHuntAction(me.name, selectedTarget));
+              renderDashboard();
+            };
+          });
+
+          const manualBtn = document.getElementById("btnManualStab");
+          if (manualBtn) {
+            manualBtn.onclick = () => confirmHuntAction(me.name, selectedTarget);
+          }
+        } else if (me.alive && me.role === "Complíce") {
+          bodyEl.innerHTML = `<p style="color:var(--accent-gold);">El Cabecilla esta eligiendo un objetivo. Preparate para confirmar en el siguiente minuto.</p>`;
+        } else {
+          bodyEl.innerHTML = `<p style="color:var(--text-muted);">Las luces parpadean. Algo ocurre en la penumbra...</p>`;
+        }
+        return;
+      }
+
+      // 4. HUNT - COMPLICES MINUTE
+      if (pd.type === "caceria_complices") {
+        titleEl.textContent = "Caceria - Ejecucion";
+        if (me.alive && me.role === "Complíce") {
+          if (!pd.huntTarget) {
+            bodyEl.innerHTML = `<p style="color:#ff6b6b;">El Cabecilla no marco ningun objetivo a tiempo. La caceria fracasara.</p>`;
+            return;
+          }
+          const confirmed = pd.huntConfirmations && pd.huntConfirmations[me.name];
+          if (confirmed) {
+            bodyEl.innerHTML = `<p style="color:#52b788;">Has confirmado la ejecucion de <strong>${pd.huntTarget}</strong>.</p>`;
+            stopShakeDetector();
+            return;
+          }
+
+          startShakeDetector(() => confirmHuntAction(me.name, pd.huntTarget));
+          bodyEl.innerHTML = `
+            <div class="stab-zone">
+              <div class="font-title" style="font-size:0.85rem; color:#ff6b6b;">ORDEN DEL CABECILLA</div>
+              <p style="font-size:1.05rem; margin:6px 0;">Objetivo designado: <strong>${pd.huntTarget}</strong></p>
+              <p style="font-size:0.9rem;">Agita tu movil para completar el asesinato.</p>
+              <div class="stab-progress"><div class="stab-bar" id="stabBar" style="width:${Math.min(100, shakeScore)}%"></div></div>
+              <button class="btn btn-sm btn-blood" id="btnManualStab">Confirmar Movimiento</button>
+            </div>
+          `;
+          const manualBtn = document.getElementById("btnManualStab");
+          if (manualBtn) {
+            manualBtn.onclick = () => confirmHuntAction(me.name, pd.huntTarget);
+          }
+        } else if (me.alive && me.role === "Cabecilla") {
+          bodyEl.innerHTML = pd.huntTarget
+            ? `<p style="color:var(--accent-gold);">Objetivo marcado: <strong>${pd.huntTarget}</strong>. Aguardando que tus complices ejecuten el gesto.</p>`
+            : `<p style="color:#ff6b6b;">No marcaste objetivo en tu minuto. Caceria fallida.</p>`;
+        } else {
+          bodyEl.innerHTML = `<p style="color:var(--text-muted);">El silencio sepulcral invade la habitacion...</p>`;
+        }
+        return;
+      }
+
+      // 5. DEFAULT VIGILIA VIEW
+      stopShakeDetector();
+      titleEl.textContent = "Vigilia en la Sala";
+      let playersHtml = `${evilHuntBanner}<div class="target-list">`;
+      allPlayers.forEach(p => {
+        playersHtml += `
+          <div class="target-btn" style="cursor:default; opacity:${p.alive ? "1" : "0.45"}; border-color:${p.alive ? "var(--border-dim)" : "#3b1818"};">
+            <div>${p.name}</div>
+            <div style="font-size:0.7rem; font-family:'JetBrains Mono',monospace; color:${p.alive ? "#52b788" : "#ff6b6b"};">
+              ${p.alive ? "VIVO" : "ECO"}
+            </div>
+          </div>
+        `;
+      });
+      playersHtml += `</div>`;
+      bodyEl.innerHTML = playersHtml;
+    }
+
+    // ADMIN MASTER CONTROL PANEL RENDER & ACTIONS
+    function buildAdminQuickJumps() {
+      const container = document.getElementById("adminQuickJumps");
+      if (!container) return;
+      const presets = [
+        { label: "00:00 Vigilia", min: 0 },
+        { label: "10:00 Juicio 1", min: 10 },
+        { label: "12:00 Veredicto 1", min: 12 },
+        { label: "13:00 Cacería 1A", min: 13 },
+        { label: "14:00 Cacería 1B", min: 14 },
+        { label: "20:00 Juicio 2", min: 20 },
+        { label: "23:00 Cacería 2A", min: 23 },
+        { label: "30:00 Juicio 3", min: 30 },
+        { label: "40:00 Juicio 4", min: 40 },
+        { label: "50:00 Juicio 5", min: 50 },
+        { label: "60:00 Juicio 6", min: 60 },
+        { label: "70:00 Juicio Final", min: 70 }
+      ];
+      container.innerHTML = "";
+      presets.forEach(p => {
+        const btn = document.createElement("button");
+        btn.className = "btn btn-sm";
+        btn.textContent = p.label;
+        btn.onclick = () => jumpToMinute(p.min);
+        container.appendChild(btn);
+      });
+    }
+
+    async function jumpToMinute(targetMinutes) {
+      if (!isLocalAdmin() || !gameState) return;
+      const clampedMin = Math.max(0, Math.min(75, Number(targetMinutes) || 0));
+      const newElapsedMs = clampedMin * 60 * 1000;
+      const newStartTime = Date.now() - newElapsedMs;
+      const targetPhase = computePhaseFromElapsed(newElapsedMs);
+      const stateKey = `${targetPhase.type}_${targetPhase.roundKey}`;
+
+      phaseTickLock = stateKey;
+      await transactRoomState((current) => {
+        if (!current) return null;
+        current.startTime = newStartTime;
+        if (!current.phaseData) current.phaseData = {};
+        current.phaseData.type = targetPhase.type;
+        current.phaseData.roundKey = targetPhase.roundKey;
+        current.phaseData.activeStateKey = stateKey;
+        if (targetPhase.type === "juicio_votacion") {
+          current.phaseData.votes = {};
+          current.phaseData.lastJudgmentResult = null;
+        }
+        if (targetPhase.type === "caceria_cabecilla") {
+          current.phaseData.huntTarget = null;
+          current.phaseData.huntConfirmations = {};
+          current.phaseData.huntResult = null;
+        }
+        addLogEntry(current, newElapsedMs, `[ADMIN] Tiempo ajustado al minuto ${clampedMin} (${targetPhase.label}).`);
+        return current;
+      });
+    }
+
+    document.getElementById("btnJumpCustomMin").onclick = () => {
+      const val = parseFloat(document.getElementById("adminCustomMinute").value);
+      if (!isNaN(val)) jumpToMinute(val);
+    };
+
+    document.getElementById("btnAdminForceResolve").onclick = async () => {
+      if (!isLocalAdmin() || !gameState || !gameState.startTime) return;
+      const elapsedMs = Math.max(0, Date.now() - gameState.startTime);
+      const pd = gameState.phaseData || {};
+
+      await transactRoomState((current) => {
+        if (!current || current.status !== "playing") return null;
+        if (pd.type === "juicio_votacion") {
+          resolveJudgmentTransaction(current, elapsedMs);
+          current.phaseData.type = "juicio_resultado";
+          current.phaseData.activeStateKey = `juicio_resultado_${pd.roundKey}`;
+        } else if (pd.type === "caceria_cabecilla" || pd.type === "caceria_complices") {
+          resolveHuntTransaction(current, elapsedMs);
+          current.phaseData.type = "vigilia";
+          current.phaseData.activeStateKey = `vigilia_admin_${Date.now()}`;
+        } else {
+          addLogEntry(current, elapsedMs, "[ADMIN] Sin fase activa de votación o cacería para resolver.");
+        }
+        checkWinConditionsInTransaction(current, elapsedMs);
+        return current;
+      });
+    };
+
+    function renderAdminDashboard() {
+      const players = Object.values(gameState.players || {});
+      const aliveCount = players.filter(p => p.alive).length;
+      document.getElementById("adminAliveSummary").textContent = `${aliveCount} / ${players.length} Vivos`;
+
+      const pd = gameState.phaseData || {};
+      const votes = pd.votes || {};
+      const confs = pd.huntConfirmations || {};
+
+      // Hunt monitor banner
+      const huntMon = document.getElementById("adminHuntMonitor");
+      if (pd.type && pd.type.startsWith("caceria")) {
+        huntMon.classList.remove("hidden");
+        const confList = Object.keys(confs).filter(k => confs[k]).join(", ") || "Ninguna aún";
+        huntMon.innerHTML = `<strong>Cacería Activa:</strong> Objetivo marcado: <strong>${pd.huntTarget || "Sin seleccionar"}</strong> | Confirmaciones: <strong>${confList}</strong>`;
+      } else {
+        huntMon.classList.add("hidden");
+      }
+
+      // Tally votes received per player
+      const votesReceived = {};
+      Object.values(votes).forEach(t => {
+        if (t) votesReceived[t] = (votesReceived[t] || 0) + 1;
+      });
+
+      const tbody = document.getElementById("adminPlayersTableBody");
+      tbody.innerHTML = "";
+      players.forEach(p => {
+        const tr = document.createElement("tr");
+        const roleClass = p.faction === "evil" ? "badge-role-evil" : "badge-role-good";
+        const myVote = votes[p.name] ? `Votó: <strong>${votes[p.name]}</strong>` : (pd.type === "juicio_votacion" ? "Pendiente" : "-");
+        const recCount = votesReceived[p.name] ? ` (${votesReceived[p.name]} votos contra)` : "";
+        const huntStatus = confs[p.name] ? " [Cacería OK]" : "";
+
+        tr.innerHTML = `
+          <td><strong>${p.name}</strong>${recCount}</td>
+          <td class="${roleClass}">${p.role}</td>
+          <td style="color:${p.alive ? "#52b788" : "#ff6b6b"}; font-family:'JetBrains Mono',monospace; font-size:0.75rem;">
+            ${p.alive ? "VIVO" : (p.echoVoteUsed ? "ECO (SIN VOTO)" : "ECO (1 VOTO)")}
+          </td>
+          <td style="font-size:0.85rem;">${myVote}${huntStatus}</td>
+          <td>
+            <button class="btn btn-sm ${p.alive ? "btn-blood" : "btn-gold"}" style="padding:4px 8px; font-size:0.68rem;">
+              ${p.alive ? "Eliminar" : "Revivir"}
+            </button>
+          </td>
+        `;
+
+        tr.querySelector("button").onclick = async () => {
+          const elapsedMs = gameState.startTime ? Math.max(0, Date.now() - gameState.startTime) : 0;
+          await transactRoomState((current) => {
+            if (!current || !current.players || !current.players[p.name]) return null;
+            const nextAlive = !current.players[p.name].alive;
+            current.players[p.name].alive = nextAlive;
+            addLogEntry(
+              current,
+              elapsedMs,
+              `[ADMIN] ${p.name} ha sido ${nextAlive ? "revivido" : "eliminado manualmente"}.`
+            );
+            checkWinConditionsInTransaction(current, elapsedMs);
+            return current;
+          });
+        };
+
+        tbody.appendChild(tr);
+      });
+
+      renderChronicle();
+    }
+
+    async function confirmHuntAction(playerName, targetName) {
+      stopShakeDetector();
+      shakeScore = 0;
+      if (navigator.vibrate) navigator.vibrate([120, 60, 200]);
+
+      await transactRoomState((current) => {
+        if (!current || !current.phaseData) return null;
+        if (!current.phaseData.huntTarget && targetName) {
+          current.phaseData.huntTarget = targetName;
+        }
+        if (!current.phaseData.huntConfirmations) {
+          current.phaseData.huntConfirmations = {};
+        }
+        current.phaseData.huntConfirmations[playerName] = true;
+        return current;
+      });
+    }
+
+    // SHAKE / STAB GESTURE DETECTOR
+    let shakeCallback = null;
+    function handleMotion(event) {
+      const acc = event.accelerationIncludingGravity || event.acceleration;
+      if (!acc) return;
+      if (lastAccel.x !== null) {
+        const delta = Math.abs(acc.x - lastAccel.x) + Math.abs(acc.y - lastAccel.y) + Math.abs(acc.z - lastAccel.z);
+        if (delta > 24) {
+          shakeScore += 38;
+          const bar = document.getElementById("stabBar");
+          if (bar) bar.style.width = `${Math.min(100, shakeScore)}%`;
+          if (shakeScore >= 100 && shakeCallback) {
+            const cb = shakeCallback;
+            shakeCallback = null;
+            cb();
+          }
+        }
+      }
+      lastAccel = { x: acc.x, y: acc.y, z: acc.z };
+    }
+
+    function startShakeDetector(onComplete) {
+      shakeCallback = onComplete;
+      if (shakeListenerActive) return;
+      if (typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission === "function") {
+        DeviceMotionEvent.requestPermission().catch(() => {});
+      }
+      window.addEventListener("devicemotion", handleMotion);
+      shakeListenerActive = true;
+    }
+
+    function stopShakeDetector() {
+      shakeCallback = null;
+      if (!shakeListenerActive) return;
+      window.removeEventListener("devicemotion", handleMotion);
+      shakeListenerActive = false;
+    }
+
+    function renderChronicle() {
+      const box = document.getElementById("chronicleList");
+      const adminBox = document.getElementById("adminChronicleList");
+      const logs = gameState.logs || [];
+      const html = logs.map(item =>
+        `<div class="chronicle-entry"><span class="chronicle-time">[${item.time}]</span>${item.text}</div>`
+      ).join("");
+      if (box) box.innerHTML = html;
+      if (adminBox) adminBox.innerHTML = html;
+    }
+
+    function renderEndModal() {
+      const modal = document.getElementById("endModal");
+      const w = gameState.winner;
+      document.getElementById("endTitle").textContent = w.title;
+      document.getElementById("endTitle").style.color = w.faction === "good" ? "#74c0fc" : "var(--accent-crimson)";
+      document.getElementById("endDescription").textContent = w.description;
+
+      const revealBox = document.getElementById("endRolesReveal");
+      const players = Object.values(gameState.players || {});
+      revealBox.innerHTML = players.map(p =>
+        `<div style="padding:4px 0; border-bottom:1px solid rgba(255,255,255,0.06);">
+          <strong>${p.name}</strong> — <span style="color:${p.faction === "good" ? "#74c0fc" : "#ff6b6b"};">${p.role}</span> (${p.alive ? "Vivo" : "Eco"})
+        </div>`
+      ).join("");
+
+      const adminActions = document.getElementById("endModalAdminActions");
+      const waitText = document.getElementById("endModalWaitText");
+      if (isLocalAdmin()) {
+        adminActions.classList.remove("hidden");
+        waitText.classList.add("hidden");
+      } else {
+        adminActions.classList.add("hidden");
+        waitText.classList.remove("hidden");
+      }
+
+      modal.classList.add("active");
+    }
+
+    async function resetToLobby() {
+      if (!isLocalAdmin()) return;
+      stopShakeDetector();
+      selectedTarget = null;
+      phaseTickLock = "";
+      await writeRoomState({
+        status: "lobby",
+        players: {},
+        startTime: null,
+        phaseData: { type: "vigilia", roundKey: "" },
+        logs: [{ time: "00:00", text: "[ADMIN] Partida reiniciada. Jugadores devueltos a la sala de espera." }],
+        winner: null
+      });
+    }
+
+    async function kickAllPlayersAndReset() {
+      if (!isLocalAdmin()) return;
+      stopShakeDetector();
+      selectedTarget = null;
+      phaseTickLock = "";
+      await writeRoomState({
+        status: "lobby",
+        seats: {},
+        players: {},
+        startTime: null,
+        phaseData: { type: "vigilia", roundKey: "" },
+        logs: [{ time: "00:00", text: "[ADMIN] Todos los jugadores han sido expulsados de la sala." }],
+        winner: null
+      });
+    }
+
+    document.getElementById("btnAdminResetMatch").onclick = resetToLobby;
+    document.getElementById("btnCloseEndModal").onclick = resetToLobby;
+    document.getElementById("btnAdminKickAll").onclick = kickAllPlayersAndReset;
+    document.getElementById("btnKickAllWaiting").onclick = kickAllPlayersAndReset;
+    document.getElementById("btnEndKickAll").onclick = kickAllPlayersAndReset;
+
+    document.getElementById("btnAdminLeaveRole").onclick = async () => {
+      if (!isLocalAdmin()) return;
+      selectedSlotName = null;
+      sessionStorage.removeItem("consp_player_name");
+      await writeRoomState({ adminSessionId: null });
+    };
+
+    ensureRoomInitialized();
+  </script>
+</body>
+</html>
