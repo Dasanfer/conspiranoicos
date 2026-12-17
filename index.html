@@ -4751,7 +4751,7 @@
         idPanel.classList.add("role-good");
         roleTitle.textContent = "Miembro de La Orden";
         roleTitle.style.color = "rgb(116, 192, 252)";
-        roleDesc.innerHTML = `<p style="margin-bottom:1.5rem;">Identifica al Cabecilla mediante tu habilidad y deducción para votar su ejecución durante los Juicios para llevar a tu bando a la victoria.</p><p class="role-ability-box"><strong><u>Habilidad:</u></strong> Sin habilidad especial.</p>`;
+        roleDesc.innerHTML = `<p style="margin-bottom:1.5rem;">Encuentra al Cabecilla mediante tu habilidad y deducción para votar su ejecución durante los Juicios para llevar a tu bando a la vict</p><p class="role-ability-box"><strong><u>Habilidad:</u></strong> Sin habilidad especial.</p>`;
         alliesEl.classList.add("hidden");
         abilityBtn.classList.add("hidden");
         abilityBtn.disabled = true;
@@ -4770,7 +4770,7 @@
 		  helpBtn.onclick = () => openRoleHelpModal(me.role);
 		}
         roleTitle.style.color = "rgb(116, 192, 252)";
-        roleDesc.innerHTML = `<p style="margin-bottom:1.5rem;">Identifica al Cabecilla mediante tu habilidad y deducción para votar su ejecución durante los Juicios para llevar a tu bando a la victoria.</p><p class="role-ability-box" style="border-color:#ff6b6b; color:#ffb3b3;"><strong><u>Habilidad bloqueada:</u></strong> Un Saboteador ha deshabilitado tu habilidad durante 10 minutos.</p>`;
+        roleDesc.innerHTML = `<p style="margin-bottom:1.5rem;">Encuentra al Cabecilla mediante tu habilidad y deducción para votar su ejecución durante los Juicios para llevar a tu bando a la vict</p><p class="role-ability-box" style="border-color:#ff6b6b; color:#ffb3b3;"><strong><u>Habilidad bloqueada:</u></strong> Un Saboteador ha deshabilitado tu habilidad durante 10 minutos.</p>`;
         alliesEl.classList.add("hidden");
         abilityBtn.className = "btn btn-order";
         abilityBtn.classList.remove("hidden");
@@ -4800,7 +4800,7 @@
         const pd = gameState.phaseData || {};
 
         if (me.role === "Forense") {
-          roleDesc.innerHTML = `<p style="margin-bottom:1.5rem;">Identifica al Cabecilla mediante tu habilidad y deducción para votar su ejecución durante los Juicios para llevar a tu bando a la victoria.</p><p class="role-ability-box"><strong><u>Habilidad:</u></strong> Siempre durante la fase de Veredicto, puedes examinar para descubrir el rol de la persona ejecutada, si la ha habido en esta ronda.</p>`;
+          roleDesc.innerHTML = `<p style="margin-bottom:1.5rem;">Encuentra al Cabecilla mediante tu habilidad y deducción para votar su ejecución durante los Juicios para llevar a tu bando a la vict</p><p class="role-ability-box"><strong><u>Habilidad:</u></strong> Siempre durante la fase de Veredicto, puedes examinar para descubrir el rol de la persona ejecutada, si la ha habido en esta ronda.</p>`;
           const isVeredictoNow = pd.type === "juicio_resultado";
           const fRoundKey = pd.roundKey || (pd.lastJudgmentBreakdown && pd.lastJudgmentBreakdown.roundKey) || "verdict";
           const forensicMap = pd.forensicChecks || {};
@@ -4826,7 +4826,7 @@
             }
           }
         } else if (me.role === "Testigo") {
-          roleDesc.innerHTML = `<p style="margin-bottom:1.5rem;">Identifica al Cabecilla mediante tu habilidad y deducción para votar su ejecución durante los Juicios para llevar a tu bando a la victoria.</p><p class="role-ability-box"><strong><u>Habilidad:</u></strong> En cada Vigilia puedes seleccionar a un jugador para comprobar si ya ha usado su habilidad en la partida.</p>`;
+          roleDesc.innerHTML = `<p style="margin-bottom:1.5rem;">Encuentra al Cabecilla mediante tu habilidad y deducción para votar su ejecución durante los Juicios para llevar a tu bando a la vict</p><p class="role-ability-box"><strong><u>Habilidad:</u></strong> En cada Vigilia puedes seleccionar a un jugador para comprobar si ya ha usado su habilidad en la partida.</p>`;
           const vigiliaKey = getCurrentVigiliaPeriodKey();
           const witnessMap = pd.witnessChecks || {};
           const myWitnessThisVigilia = witnessMap[vigiliaKey] && witnessMap[vigiliaKey][me.name];
@@ -4852,7 +4852,7 @@
             }
           }
         } else if (me.role === "Analista") {
-          roleDesc.innerHTML = `<p style="margin-bottom:1.5rem;">Identifica al Cabecilla mediante tu habilidad y deducción para votar su ejecución durante los Juicios para llevar a tu bando a la victoria.</p><p class="role-ability-box"><strong><u>Habilidad:</u></strong> En cada fase de Veredicto puedes ejecutar tu habilidad para recibir un dato sobre cantidades de votos y bandos de la votación, sin revelar nombres de jugadores ni roles.</p>`;
+          roleDesc.innerHTML = `<p style="margin-bottom:1.5rem;">Encuentra al Cabecilla mediante tu habilidad y deducción para votar su ejecución durante los Juicios para llevar a tu bando a la vict</p><p class="role-ability-box"><strong><u>Habilidad:</u></strong> En cada fase de Veredicto puedes ejecutar tu habilidad para recibir un dato sobre cantidades de votos y bandos de la votación, sin revelar nombres de jugadores ni roles.</p>`;
           const isVeredictoNow = pd.type === "juicio_resultado";
           const iRoundKey = pd.roundKey || (pd.lastJudgmentBreakdown && pd.lastJudgmentBreakdown.roundKey) || "verdict";
           const inquisitorMap = pd.inquisitorChecks || {};
@@ -4878,7 +4878,7 @@
             }
           }
         } else if (me.role === "Guardaespaldas") {
-          roleDesc.innerHTML = `<p style="margin-bottom:1.5rem;">Identifica al Cabecilla mediante tu habilidad y deducción para votar su ejecución durante los Juicios para llevar a tu bando a la victoria.</p><p class="role-ability-box"><strong><u>Habilidad:</u></strong> Elige una vez por Cacería a un jugador para protegerlo del ataque de los Conspiradores; si lo eligen como víctima, no habrá asesinato.</p>`;
+          roleDesc.innerHTML = `<p style="margin-bottom:1.5rem;">Encuentra al Cabecilla mediante tu habilidad y deducción para votar su ejecución durante los Juicios para llevar a tu bando a la vict</p><p class="role-ability-box"><strong><u>Habilidad:</u></strong> Elige una vez por Cacería a un jugador para protegerlo del ataque de los Conspiradores; si lo eligen como víctima, no habrá asesinato.</p>`;
           const isHuntNow = pd.type === "caceria_cabecilla";
           const huntRoundKey = pd.roundKey || "";
           const protMap = pd.guardProtections || {};
@@ -4904,7 +4904,7 @@
             }
           }
         } else if (me.role === "Juez") {
-          roleDesc.innerHTML = `<p style="margin-bottom:1.5rem;">Identifica al Cabecilla mediante tu habilidad y deducción para votar su ejecución durante los Juicios para llevar a tu bando a la victoria.</p><p class="role-ability-box"><strong><u>Habilidad:</u></strong> Activa hasta 2 veces tu habilidad partida durante un Juicio en la fase de votación para que tu voto cuente doble en el recuento, sin revelarlo en el resultado.</p>`;
+          roleDesc.innerHTML = `<p style="margin-bottom:1.5rem;">Encuentra al Cabecilla mediante tu habilidad y deducción para votar su ejecución durante los Juicios para llevar a tu bando a la vict</p><p class="role-ability-box"><strong><u>Habilidad:</u></strong> Activa hasta 2 veces tu habilidad partida durante un Juicio en la fase de votación para que tu voto cuente doble en el recuento, sin revelarlo en el resultado.</p>`;
           const usedCount = Number(me.judgeDoubleVotesUsed || 0);
           const remainingUses = Math.max(0, 2 - usedCount);
           const jdvMap = pd.judgeDoubleVotes || {};
@@ -4936,7 +4936,7 @@
             }
           }
         } else if (me.role === "Médico") {
-          roleDesc.innerHTML = `<p style="margin-bottom:1.5rem;">Identifica al Cabecilla mediante tu habilidad y deducción para votar su ejecución durante los Juicios para llevar a tu bando a la victoria.</p><p class="role-ability-box"><strong><u>Habilidad:</u></strong> Activa tu habilidad 1 vez por partida durante la fase de Vigilia para resucitar a un Eco de los caídos, devolviéndolo a la vida y conservando su rol y su habilidad.</p>`;
+          roleDesc.innerHTML = `<p style="margin-bottom:1.5rem;">Encuentra al Cabecilla mediante tu habilidad y deducción para votar su ejecución durante los Juicios para llevar a tu bando a la vict</p><p class="role-ability-box"><strong><u>Habilidad:</u></strong> Activa tu habilidad 1 vez por partida durante la fase de Vigilia para resucitar a un Eco de los caídos, devolviéndolo a la vida y conservando su rol y su habilidad.</p>`;
           const medicUsed = Boolean(me.medicReviveUsed);
           const isVigiliaNow = pd.type === "vigilia";
           const fallenEchoes = allPlayers.filter(p => !p.alive && p.name !== me.name);
@@ -4965,7 +4965,7 @@
             }
           }
         } else if (me.role === "Orador") {
-          roleDesc.innerHTML = `<p style="margin-bottom:1.5rem;">Identifica al Cabecilla mediante tu habilidad y deducción para votar su ejecución durante los Juicios para llevar a tu bando a la victoria.</p><p class="role-ability-box"><strong><u>Habilidad:</u></strong> Una vez por partida durante la Vigilia, detiene el tiempo y convoca un Juicio extraordinario mas corto de tiempo, tras lo cual la partida y el tiempo continúan con normalidad.</p>`;
+          roleDesc.innerHTML = `<p style="margin-bottom:1.5rem;">Encuentra al Cabecilla mediante tu habilidad y deducción para votar su ejecución durante los Juicios para llevar a tu bando a la vict</p><p class="role-ability-box"><strong><u>Habilidad:</u></strong> Una vez por partida durante la Vigilia, detiene el tiempo y convoca un Juicio extraordinario mas corto de tiempo, tras lo cual la partida y el tiempo continúan con normalidad.</p>`;
           const oradorUsed = Boolean(me.oradorUsed);
           const isVigiliaNow = pd.type === "vigilia" && !(pd.oradorSpecialJudgment && pd.oradorSpecialJudgment.active);
 
@@ -4987,7 +4987,7 @@
             }
           }
         } else if (me.role === "Vidente") {
-          roleDesc.innerHTML = `<p style="margin-bottom:1.5rem;">Identifica al Cabecilla mediante tu habilidad y deducción para votar su ejecución durante los Juicios para llevar a tu bando a la victoria.</p><p class="role-ability-box"><strong><u>Habilidad:</u></strong> Una vez por Vigilia, elige a 2 jugadores (vivos, muertos o a ti mismo) y recibe confirmación privada de si al menos uno es el Cabecilla (teniendo en cuenta que existe un falso positivo en La Orden que detectaras como Cabecilla).</p>`;
+          roleDesc.innerHTML = `<p style="margin-bottom:1.5rem;">Encuentra al Cabecilla mediante tu habilidad y deducción para votar su ejecución durante los Juicios para llevar a tu bando a la vict</p><p class="role-ability-box"><strong><u>Habilidad:</u></strong> Una vez por Vigilia, elige a 2 jugadores (vivos, muertos o a ti mismo) y recibe confirmación privada de si al menos uno es el Cabecilla (teniendo en cuenta que existe un falso positivo en La Orden que detectaras como Cabecilla).</p>`;
           const vigiliaKey = getCurrentVigiliaPeriodKey();
           const seerChecksMap = pd.seerChecks || {};
           const mySeerCheckThisVigilia = seerChecksMap[vigiliaKey] && seerChecksMap[vigiliaKey][me.name];
@@ -5013,7 +5013,7 @@
             }
           }
         } else if (me.role === "Medium") {
-          roleDesc.innerHTML = `<p style="margin-bottom:1.5rem;">Identifica al Cabecilla mediante tu habilidad y deducción para votar su ejecución durante los Juicios para llevar a tu bando a la victoria.</p><p class="role-ability-box"><strong><u>Habilidad:</u></strong> En cada Vigilia puedes saber cuántos Ecos de los caídos son del bando de los Conspiradores.</p>`;
+          roleDesc.innerHTML = `<p style="margin-bottom:1.5rem;">Encuentra al Cabecilla mediante tu habilidad y deducción para votar su ejecución durante los Juicios para llevar a tu bando a la vict</p><p class="role-ability-box"><strong><u>Habilidad:</u></strong> En cada Vigilia puedes saber cuántos Ecos de los caídos son del bando de los Conspiradores.</p>`;
           const vigiliaKey = getCurrentVigiliaPeriodKey();
           const mediumMap = pd.mediumChecks || {};
           const myMediumThisVigilia = mediumMap[vigiliaKey] && mediumMap[vigiliaKey][me.name];
@@ -5039,7 +5039,7 @@
             }
           }
         } else if (me.role === "Escrutador") {
-          roleDesc.innerHTML = `<p style="margin-bottom:1.5rem;">Identifica al Cabecilla mediante tu habilidad y deducción para votar su ejecución durante los Juicios para llevar a tu bando a la victoria.</p><p class="role-ability-box"><strong><u>Habilidad:</u></strong> En cada fase de Veredicto puedes comprobar si el Cabecilla ha votado.</p>`;
+          roleDesc.innerHTML = `<p style="margin-bottom:1.5rem;">Encuentra al Cabecilla mediante tu habilidad y deducción para votar su ejecución durante los Juicios para llevar a tu bando a la vict</p><p class="role-ability-box"><strong><u>Habilidad:</u></strong> En cada fase de Veredicto puedes comprobar si el Cabecilla ha votado.</p>`;
           const isVeredictoNow = pd.type === "juicio_resultado";
           const sRoundKey = pd.roundKey || (pd.lastJudgmentBreakdown && pd.lastJudgmentBreakdown.roundKey) || "verdict";
           const scrutMap = pd.scrutineerChecks || {};
@@ -5065,7 +5065,7 @@
             }
           }
         } else if (me.role === "Familiar") {
-          roleDesc.innerHTML = `<p style="margin-bottom:1.5rem;">Identifica al Cabecilla mediante tu habilidad y deducción para votar su ejecución durante los Juicios para llevar a tu bando a la victoria.</p><p class="role-ability-box"><strong><u>Habilidad:</u></strong> Conoces a 1 jugador de La Orden y su rol; si muere en la Cacería, tú también mueres</p>`;
+          roleDesc.innerHTML = `<p style="margin-bottom:1.5rem;">Encuentra al Cabecilla mediante tu habilidad y deducción para votar su ejecución durante los Juicios para llevar a tu bando a la vict</p><p class="role-ability-box"><strong><u>Habilidad:</u></strong> Conoces a 1 jugador de La Orden y su rol; si muere en la Cacería, tú también mueres</p>`;
           abilityBtn.textContent = "VER VÍNCULO FAMILIAR";
           abilityBtn.disabled = false;
           abilityBtn.onclick = () => openAbilityModal();
@@ -5073,7 +5073,7 @@
             renderAbilityModalContent(me, alivePlayers);
           }
         } else if (me.role === "Onironauta") {
-          roleDesc.innerHTML = `<p style="margin-bottom:1.5rem;">Identifica al Cabecilla mediante tu habilidad y deducción para votar su ejecución durante los Juicios para llevar a tu bando a la victoria.</p><p class="role-ability-box"><strong><u>Habilidad:</u></strong> Cada Vigilia seleccionas a un jugador (vivo o muerto, nunca a ti mismo) y recibes 1 rol de La Orden y 1 de los Conspiradores; uno de ellos es correcto.</p>`;
+          roleDesc.innerHTML = `<p style="margin-bottom:1.5rem;">Encuentra al Cabecilla mediante tu habilidad y deducción para votar su ejecución durante los Juicios para llevar a tu bando a la vict</p><p class="role-ability-box"><strong><u>Habilidad:</u></strong> Cada Vigilia seleccionas a un jugador (vivo o muerto, nunca a ti mismo) y recibes 1 rol de La Orden y 1 de los Conspiradores; uno de ellos es correcto.</p>`;
           const vigiliaKey = getCurrentVigiliaPeriodKey();
           const dreamMap = pd.dreamwalkerChecks || {};
           const myDreamThisVigilia = dreamMap[vigiliaKey] && dreamMap[vigiliaKey][me.name];
@@ -5099,7 +5099,7 @@
             }
           }
         } else if (me.role === "Francotirador") {
-          roleDesc.innerHTML = `<p style="margin-bottom:1.5rem;">Identifica al Cabecilla mediante tu habilidad y deducción para votar su ejecución durante los Juicios para llevar a tu bando a la victoria.</p><p class="role-ability-box"><strong><u>Habilidad:</u></strong> Una vez por partida en la Vigilia puedes ejecutar tu habilidad sobre un jugador vivo de manera pública; si es el Cabecilla muere y La Orden gana al instante; si no, pierdes tu habilidad.</p>`;
+          roleDesc.innerHTML = `<p style="margin-bottom:1.5rem;">Encuentra al Cabecilla mediante tu habilidad y deducción para votar su ejecución durante los Juicios para llevar a tu bando a la vict</p><p class="role-ability-box"><strong><u>Habilidad:</u></strong> Una vez por partida en la Vigilia puedes ejecutar tu habilidad sobre un jugador vivo de manera pública; si es el Cabecilla muere y La Orden gana al instante; si no, pierdes tu habilidad.</p>`;
           const sniperUsed = Boolean(me.sniperUsed);
           const isVigiliaNow = pd.type === "vigilia";
 
@@ -5121,7 +5121,7 @@
             }
           }
         } else if (me.role === "Vinculador") {
-          roleDesc.innerHTML = `<p style="margin-bottom:1.5rem;">Identifica al Cabecilla mediante tu habilidad y deducción para votar su ejecución durante los Juicios para llevar a tu bando a la victoria.</p><p class="role-ability-box"><strong><u>Habilidad:</u></strong> En cada Vigilia y solo una vez por partida puedes enlzarte a otro jugador; si muere asesinado en la Cacería, mueres tú en su lugar y pasas a ser un Eco de los caídos.</p>`;
+          roleDesc.innerHTML = `<p style="margin-bottom:1.5rem;">Encuentra al Cabecilla mediante tu habilidad y deducción para votar su ejecución durante los Juicios para llevar a tu bando a la vict</p><p class="role-ability-box"><strong><u>Habilidad:</u></strong> En cada Vigilia y solo una vez por partida puedes enlzarte a otro jugador; si muere asesinado en la Cacería, mueres tú en su lugar y pasas a ser un Eco de los caídos.</p>`;
           const vigiliaKey = getCurrentVigiliaPeriodKey();
           const binderLinks = pd.binderVigiliaLinks || {};
           const myBinderLinkThisVigilia = binderLinks[me.name] && binderLinks[me.name].vigiliaKey === vigiliaKey ? binderLinks[me.name] : null;
@@ -5158,12 +5158,12 @@
             }
           }
         } else if (me.role === "Fiscal") {
-          roleDesc.innerHTML = `<p style="margin-bottom:1.5rem;">Identifica al Cabecilla mediante tu habilidad y deducción para votar su ejecución durante los Juicios para llevar a tu bando a la victoria.</p><p class="role-ability-box"><strong><u>Habilidad:</u></strong> En caso de empate para ejecutar a un jugador en el juicio (veredicto), tu voto desempata y condena a ese jugador sin indicarse en el modal de resultados.</p>`;
+          roleDesc.innerHTML = `<p style="margin-bottom:1.5rem;">Encuentra al Cabecilla mediante tu habilidad y deducción para votar su ejecución durante los Juicios para llevar a tu bando a la vict</p><p class="role-ability-box"><strong><u>Habilidad:</u></strong> En caso de empate para ejecutar a un jugador en el juicio (veredicto), tu voto desempata y condena a ese jugador sin indicarse en el modal de resultados.</p>`;
           abilityBtn.classList.add("hidden");
           abilityBtn.disabled = true;
           abilityBtn.onclick = null;
         } else if (me.role === "Aprendiz") {
-          roleDesc.innerHTML = `<p style="margin-bottom:1.5rem;">Identifica al Cabecilla mediante tu habilidad y deducción para votar su ejecución durante los Juicios para llevar a tu bando a la victoria.</p><p class="role-ability-box"><strong><u>Habilidad:</u></strong> Durante toda la partida sabes que 1 de 2 jugadores concretos tiene un rol específico de La Orden.</p>`;
+          roleDesc.innerHTML = `<p style="margin-bottom:1.5rem;">Encuentra al Cabecilla mediante tu habilidad y deducción para votar su ejecución durante los Juicios para llevar a tu bando a la vict</p><p class="role-ability-box"><strong><u>Habilidad:</u></strong> Durante toda la partida sabes que 1 de 2 jugadores concretos tiene un rol específico de La Orden.</p>`;
           abilityBtn.textContent = "EJECUTAR HABILIDAD";
           abilityBtn.disabled = false;
           abilityBtn.onclick = () => openAbilityModal();
@@ -5171,7 +5171,7 @@
             renderAbilityModalContent(me, alivePlayers);
           }
         } else if (me.role === "Rastreador") {
-          roleDesc.innerHTML = `<p style="margin-bottom:1.5rem;">Identifica al Cabecilla mediante tu habilidad y deducción para votar su ejecución durante los Juicios para llevar a tu bando a la victoria.</p><p class="role-ability-box"><strong><u>Habilidad:</u></strong> Durante toda la partida, sabes que 1 de 2 jugadores concretos es un Cómplice (pero nunca su lider, el Cabecilla).</p>`;
+          roleDesc.innerHTML = `<p style="margin-bottom:1.5rem;">Encuentra al Cabecilla mediante tu habilidad y deducción para votar su ejecución durante los Juicios para llevar a tu bando a la vict</p><p class="role-ability-box"><strong><u>Habilidad:</u></strong> Durante toda la partida, sabes que 1 de 2 jugadores concretos es un Cómplice (pero nunca su lider, el Cabecilla).</p>`;
           abilityBtn.textContent = "EJECUTAR HABILIDAD";
           abilityBtn.disabled = false;
           abilityBtn.onclick = () => openAbilityModal();
@@ -5179,22 +5179,22 @@
             renderAbilityModalContent(me, alivePlayers);
           }
         } else if (me.role === "Vengador") {
-          roleDesc.innerHTML = `<p style="margin-bottom:1.5rem;">Identifica al Cabecilla mediante tu habilidad y deducción para votar su ejecución durante los Juicios para llevar a tu bando a la victoria.</p><p class="role-ability-box"><strong><u>Habilidad:</u></strong> Si mueres en la Cacería, podrás ejecutar tu habilidad para descubrir el rol exacto de otro jugador seleccionado por ti. Si mueres de otra manera, tu habilidad queda deshabilitada para el resto de la partida.</p>`;
+          roleDesc.innerHTML = `<p style="margin-bottom:1.5rem;">Encuentra al Cabecilla mediante tu habilidad y deducción para votar su ejecución durante los Juicios para llevar a tu bando a la vict</p><p class="role-ability-box"><strong><u>Habilidad:</u></strong> Si mueres en la Cacería, podrás ejecutar tu habilidad para descubrir el rol exacto de otro jugador seleccionado por ti. Si mueres de otra manera, tu habilidad queda deshabilitada para el resto de la partida.</p>`;
           abilityBtn.textContent = "HABILIDAD DISPONIBLE AL MORIR EN CACERÍA";
           abilityBtn.disabled = true;
           abilityBtn.onclick = null;
         } else if (me.role === "Intocable") {
-          roleDesc.innerHTML = `<p style="margin-bottom:1.5rem;">Identifica al Cabecilla mediante tu habilidad y deducción para votar su ejecución durante los Juicios para llevar a tu bando a la victoria.</p><p class="role-ability-box"><strong><u>Habilidad:</u></strong> Eres inmune a ser asesinado en las Cacerías; si los conspiradores intentan matarte, la Cacería falla y nadie es asesinado.</p>`;
+          roleDesc.innerHTML = `<p style="margin-bottom:1.5rem;">Encuentra al Cabecilla mediante tu habilidad y deducción para votar su ejecución durante los Juicios para llevar a tu bando a la vict</p><p class="role-ability-box"><strong><u>Habilidad:</u></strong> Eres inmune a ser asesinado en las Cacerías; si los conspiradores intentan matarte, la Cacería falla y nadie es asesinado.</p>`;
           abilityBtn.classList.add("hidden");
           abilityBtn.disabled = true;
           abilityBtn.onclick = null;
         } else if (me.role === "Kamikaze") {
-          roleDesc.innerHTML = `<p style="margin-bottom:1.5rem;">Identifica al Cabecilla mediante tu habilidad y deducción para votar su ejecución durante los Juicios para llevar a tu bando a la victoria.</p><p class="role-ability-box"><strong><u>Habilidad:</u></strong> Si caes ejecutado en la votación del Juicio o asesinado en la Cacería, al morir arrastras contigo a otro jugador como Eco de los Caídos; si el elegido es el Cabecilla, La Orden gana al instante.</p>`;
+          roleDesc.innerHTML = `<p style="margin-bottom:1.5rem;">Encuentra al Cabecilla mediante tu habilidad y deducción para votar su ejecución durante los Juicios para llevar a tu bando a la vict</p><p class="role-ability-box"><strong><u>Habilidad:</u></strong> Si caes ejecutado en la votación del Juicio o asesinado en la Cacería, al morir arrastras contigo a otro jugador como Eco de los Caídos; si el elegido es el Cabecilla, La Orden gana al instante.</p>`;
           abilityBtn.classList.add("hidden");
           abilityBtn.disabled = true;
           abilityBtn.onclick = null;
         } else {
-          roleDesc.innerHTML = `<p style="margin-bottom:1.5rem;">Identifica al Cabecilla mediante tu habilidad y deducción para votar su ejecución durante los Juicios para llevar a tu bando a la victoria.</p><p class="role-ability-box"><strong><u>Habilidad:</u></strong> Una vez por vigilia, puedes seleccionar a dos jugadores para comprobar si pertenecen al mismo bando o si están en bandos distintos.</p>`;
+          roleDesc.innerHTML = `<p style="margin-bottom:1.5rem;">Encuentra al Cabecilla mediante tu habilidad y deducción para votar su ejecución durante los Juicios para llevar a tu bando a la vict</p><p class="role-ability-box"><strong><u>Habilidad:</u></strong> Una vez por vigilia, puedes seleccionar a dos jugadores para comprobar si pertenecen al mismo bando o si están en bandos distintos.</p>`;
           const vigiliaKey = getCurrentVigiliaPeriodKey();
           const checksMap = pd.detectiveChecks || {};
           const myCheckThisVigilia = checksMap[vigiliaKey] && checksMap[vigiliaKey][me.name];
