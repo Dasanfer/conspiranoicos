@@ -4758,9 +4758,17 @@
         closeAbilityModal();
       } else if (isGoodSpecial && isPlayerSabotagedNow(gameState, me.name)) {
         statusTag.textContent = "VIVO (SABOTEADO)";
-        statusTag.style.color = "#ff6b6b";
+        statusTag.style.color = "#c9a25e";
         idPanel.classList.add("role-good");
-        roleTitle.textContent = me.role;
+        roleTitle.style.color = "rgb(201, 162, 94)";
+		const infoIconSvg = `<button type="button" class="role-info-btn role-info-order" id="btnOpenRoleHelp" aria-label="Información del rol" title="Información del rol"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="17" x2="12" y2="11"></line><circle cx="12" cy="7" r="1" fill="currentColor" stroke="none"></circle></svg></button>`;
+
+		roleTitle.innerHTML = `<span>${me.role}</span>${infoIconSvg}`;
+
+		const helpBtn = document.getElementById("btnOpenRoleHelp");
+		if (helpBtn) {
+		  helpBtn.onclick = () => openRoleHelpModal(me.role);
+		}
         roleTitle.style.color = "rgb(116, 192, 252)";
         roleDesc.innerHTML = `<p style="margin-bottom:1.5rem;">Identifica al Cabecilla mediante tu habilidad y deducción para votar su ejecución durante los Juicios para llevar a tu bando a la victoria.</p><p class="role-ability-box" style="border-color:#ff6b6b; color:#ffb3b3;"><strong><u>Habilidad bloqueada:</u></strong> Un Saboteador ha deshabilitado tu habilidad durante 10 minutos.</p>`;
         alliesEl.classList.add("hidden");
@@ -9759,7 +9767,7 @@ document.getElementById("btnRestoreEndModal").onclick = () => {
 	  if (!record || !record.expiresAt) return;
 	  if (Date.now() >= Number(record.expiresAt)) return;
 
-	  const key = `${gameState.startTime}_${selectedSlotName}_${record.expiresAt}`;
+	  const key = `${selectedSlotName}_${record.expiresAt}`;
 
 	  if (acknowledgedSabotageKey === key) return;
 
