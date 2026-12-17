@@ -6900,8 +6900,9 @@
 
 		html += `
 		  <button type="button"
-			class="target-btn ${selectedTarget === t.name ? "active" : ""}"
-			data-sab-target="${t.name}">
+			class="target-btn ${selectedTarget === t.name && !activeSab ? "active" : ""}"
+			data-sab-target="${t.name}"
+			${activeSab ? "disabled" : ""}>
 			${t.name}${sabTag}
 		  </button>
 		`;
@@ -8613,6 +8614,9 @@
         const sab = current.players && current.players[saboteurName];
         const target = current.players && current.players[targetOrdenName];
         if (!sab || !sab.alive || sab.role !== "Saboteador" || !target || !target.alive || target.faction !== "good") return null;
+		if (isPlayerSabotagedNow(current, targetOrdenName)) {
+		  return null;
+		}
         const used = Number(sab.saboteurUsedCount || 0);
         if (used >= 2) return null;
 
