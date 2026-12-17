@@ -4319,19 +4319,6 @@
       const votersByTarget = bd.votersByTarget || {};
       const tallyMap = bd.tally || {};
 
-      if (myName && gameState.players && gameState.players[myName]) {
-        ownBox.classList.remove("hidden");
-        const votersAgainstMe = votersByTarget[myName] || [];
-        const votesAgainstMeCount = typeof tallyMap[myName] === "number" ? tallyMap[myName] : votersAgainstMe.length;
-        if (votesAgainstMeCount > 0) {
-          ownContent.innerHTML = `Has recibido <strong style="color:var(--accent-gold);">${votesAgainstMeCount} voto(s)</strong> de: <strong>${votersAgainstMe.join(", ")}</strong>`;
-        } else {
-          ownContent.innerHTML = `<span style="color:#52b788;">Has recibido <strong>0 votos</strong> en este Juicio.</span>`;
-        }
-      } else {
-        ownBox.classList.add("hidden");
-      }
-
       const listEl = document.getElementById("verdictBreakdownList");
       const allPlayerNames = Object.keys(gameState.players || {});
       const falsifiedVotersByTarget = {};
@@ -4352,6 +4339,25 @@
           });
         });
       });
+	  
+	  if (myName && gameState.players && gameState.players[myName]) {
+		  ownBox.classList.remove("hidden");
+
+		  const votersAgainstMe = falsifiedVotersByTarget[myName] || [];
+
+		  const votesAgainstMeCount =
+			typeof tallyMap[myName] === "number"
+			  ? tallyMap[myName]
+			  : votersAgainstMe.length;
+
+		  if (votesAgainstMeCount > 0) {
+			ownContent.innerHTML = `Has recibido <strong style="color:var(--accent-gold);">${votesAgainstMeCount} voto(s)</strong> de: <strong>${votersAgainstMe.join(", ")}</strong>`;
+		  } else {
+			ownContent.innerHTML = `<span style="color:#52b788;">Has recibido <strong>0 votos</strong> en este Juicio.</span>`;
+		  }
+		} else {
+		  ownBox.classList.add("hidden");
+		}
 
       const sortedNames = [...allPlayerNames].sort((a, b) => {
         const va = typeof tallyMap[a] === "number" ? tallyMap[a] : (votersByTarget[a] || []).length;
