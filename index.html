@@ -2593,38 +2593,38 @@
         } else if (me.role === "Silenciador") {
           roleEl.textContent = "Silenciador";
           roleEl.className = "letter-role faction-evil";
-          descEl.textContent = "Tu objetivo como miembro de Los Conspiradores es proteger, como complice, la identidad del Cabecilla a toda costa durante 75 minutos o igualar tu bando en número a La Orden. Como Silenciador de Los Conspiradores, tu punto fuerte es apagar las voces que amenazan a tus aliados y convertir el silencio en tu mejor arma cuando La Orden cree tener la verdad de su lado.";
+          descEl.textContent = "Tu objetivo como miembro de Los Conspiradores es proteger la identidad del Cabecilla a toda costa durante 75 minutos o igualar tu bando en número a La Orden. Como Silenciador de Los Conspiradores, tu punto fuerte es apagar las voces que amenazan a tus aliados y convertir el silencio en tu mejor arma cuando La Orden cree tener la verdad de su lado.";
           alliesBox.innerHTML = `<strong>Tu Cabecilla:</strong> ${cabecilla ? cabecilla.name : "---"}`;
         } else if (me.role === "Saboteador") {
           roleEl.textContent = "Saboteador";
           roleEl.className = "letter-role faction-evil";
-          descEl.textContent = "Tu objetivo como miembro de Los Conspiradores es proteger, como complice, la identidad del Cabecilla a toda costa durante 75 minutos o igualar tu bando en número a La Orden. Como Saboteador de Los Conspiradores, tu punto fuerte es desbaratar los planes de La Orden desde las sombras y sembrar el caos justo cuando sus miembros creen estar más cerca de descubrir la conspiración.";
+          descEl.textContent = "Tu objetivo como miembro de Los Conspiradores es proteger la identidad del Cabecilla a toda costa durante 75 minutos o igualar tu bando en número a La Orden. Como Saboteador de Los Conspiradores, tu punto fuerte es desbaratar los planes de La Orden desde las sombras y sembrar el caos justo cuando sus miembros creen estar más cerca de descubrir la conspiración.";
           alliesBox.innerHTML = `<strong>Tu Cabecilla:</strong> ${cabecilla ? cabecilla.name : "---"}`;
         } else if (me.role === "Falsificador") {
           roleEl.textContent = "Falsificador";
           roleEl.className = "letter-role faction-evil";
-          descEl.textContent = "Tu objetivo como miembro de Los Conspiradores es proteger, como complice, la identidad del Cabecilla a toda costa durante 75 minutos o igualar tu bando en número a La Orden. Como Falsificador de Los Conspiradores, tu punto fuerte es retorcer las apariencias y convertir la confianza en sospecha, haciendo que incluso los aliados más leales comiencen a dudar unos de otros.";
+          descEl.textContent = "Tu objetivo como miembro de Los Conspiradores es proteger la identidad del Cabecilla a toda costa durante 75 minutos o igualar tu bando en número a La Orden. Como Falsificador de Los Conspiradores, tu punto fuerte es retorcer las apariencias y convertir la confianza en sospecha, haciendo que incluso los aliados más leales comiencen a dudar unos de otros.";
           alliesBox.innerHTML = `<strong>Tu Cabecilla:</strong> ${cabecilla ? cabecilla.name : "---"}`;
         } else if (me.role === "Vigilante") {
           roleEl.textContent = "Vigilante";
           roleEl.className = "letter-role faction-evil";
-          descEl.textContent = "Tu objetivo como miembro de Los Conspiradores es proteger, como complice, la identidad del Cabecilla a toda costa durante 75 minutos o igualar tu bando en número a La Orden. Como Vigilante de Los Conspiradores, tu punto fuerte es conocer los secretos que todos intentan ocultar y anticiparte a los movimientos de La Orden mientras sus miembros ignoran hasta qué punto están siendo observados.";
+          descEl.textContent = "Tu objetivo como miembro de Los Conspiradores es proteger la identidad del Cabecilla a toda costa durante 75 minutos o igualar tu bando en número a La Orden. Como Vigilante de Los Conspiradores, tu punto fuerte es conocer los secretos que todos intentan ocultar y anticiparte a los movimientos de La Orden mientras sus miembros ignoran hasta qué punto están siendo observados.";
           alliesBox.innerHTML = `<strong>Tu Cabecilla:</strong> ${cabecilla ? cabecilla.name : "---"}`;
         } else if (me.role === "Sucesor") {
           roleEl.textContent = "Sucesor";
           roleEl.className = "letter-role faction-evil";
-          descEl.textContent = "Tu objetivo como miembro de Los Conspiradores es proteger, como complice, la identidad del Cabecilla a toda costa durante 75 minutos o igualar tu bando en número a La Orden. Como Sucesor de Los Conspiradores, tu punto fuerte es mantener viva la conspiración incluso cuando todo parece perdido, aguardando entre las sombras el momento de tomar las riendas y demostrar que la caída de un líder no significa el final de su legado.";
+          descEl.textContent = "Tu objetivo como miembro de Los Conspiradores es proteger la identidad del Cabecilla a toda costa durante 75 minutos o igualar tu bando en número a La Orden. Como Sucesor de Los Conspiradores, tu punto fuerte es mantener viva la conspiración incluso cuando todo parece perdido, aguardando entre las sombras el momento de tomar las riendas y demostrar que la caída de un líder no significa el final de su legado.";
           alliesBox.innerHTML = `<strong>Tu Cabecilla:</strong> ${cabecilla ? cabecilla.name : "---"}`;
         } else if (me.role === "Infiltrado") {
           const myDisguise = getPerceivedPlayerInfo(me, gameState).role;
           roleEl.textContent = "Infiltrado";
           roleEl.className = "letter-role faction-evil";
-          descEl.textContent = `Tu objetivo como miembro de Los Conspiradores es proteger, como complice, la identidad del Cabecilla a toda costa durante 75 minutos o igualar tu bando en número a La Orden. Como Infiltrado de Los Conspiradores, tu punto fuerte es esconder tus verdaderas intenciones tras una identidad aparentemente intachable, ganándote la confianza de quienes jamás imaginarían que su mayor amenaza se encuentra entre sus propios aliados. Actuas con el rol de bajo el difraz de ${myDisguise}.`;
+          descEl.textContent = `Tu objetivo como miembro de Los Conspiradores es proteger la identidad del Cabecilla a toda costa durante 75 minutos o igualar tu bando en número a La Orden. Como Infiltrado de Los Conspiradores, tu punto fuerte es esconder tus verdaderas intenciones tras una identidad aparentemente intachable, ganándote la confianza de quienes jamás imaginarían que su mayor amenaza se encuentra entre sus propios aliados. Actuas con el rol de bajo el difraz de ${myDisguise}.`;
           alliesBox.innerHTML = `<strong>Tu Cabecilla:</strong> ${cabecilla ? cabecilla.name : "---"}`;
         } else {
           roleEl.textContent = "Cómplice";
           roleEl.className = "letter-role faction-evil";
-          descEl.textContent = "Tu objetivo como miembro de Los Conspiradores es proteger, como complice, la identidad del Cabecilla a toda costa durante 75 minutos o igualar tu bando en número a La Orden. Como Complice de Los Conspiradores, u punto fuerte es desvíar las sospechas en los Juicios y ayuda a encubrir las víctimas elegidas por tu Cabecilla en cada Caceria.";
+          descEl.textContent = "Tu objetivo como miembro de Los Conspiradores es proteger la identidad del Cabecilla a toda costa durante 75 minutos o igualar tu bando en número a La Orden. Como Complice de Los Conspiradores, u punto fuerte es desvíar las sospechas en los Juicios y ayuda a encubrir las víctimas elegidas por tu Cabecilla en cada Caceria.";
           alliesBox.innerHTML = `<strong>Tu Cabecilla:</strong> ${cabecilla ? cabecilla.name : "---"}` +
             (complices.length > 1 ? `<br><strong>Otros Complices:</strong> ${complices.filter(c => c.name !== me.name).map(c => c.name).join(", ")}` : "");
         }
